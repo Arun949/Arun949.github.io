@@ -50,6 +50,7 @@ jobs:
             --exclude fonts\.gstatic\.com
             --exclude api\.web3forms\.com
             --exclude-path .agents
+            --remap 'https://arunkumaraluru\.dev/(.*) file://${{ github.workspace }}/$1'
             "./**/*.html" "./feed.xml" "./sitemap.xml"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
