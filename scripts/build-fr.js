@@ -12,7 +12,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const { text, attrs } = JSON.parse(fs.readFileSync(path.join(root, 'i18n', 'fr.json'), 'utf8'));
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const SITE = 'https://arun949.github.io';
+const SITE = 'https://arunkumaraluru.dev';
 const PAGES = [
   { src: 'index.html', out: 'fr/index.html', url: `${SITE}/`, frUrl: `${SITE}/fr/` },
   { src: 'cv.html', out: 'fr/cv.html', url: `${SITE}/cv.html`, frUrl: `${SITE}/fr/cv.html` }

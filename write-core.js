@@ -1,7 +1,7 @@
 /* Shared by the Write page (browser) and scripts/build-posts.js (Node):
    Markdown → HTML, the article page template, and sitemap helpers. */
 
-const SITE = 'https://arun949.github.io';
+const SITE = 'https://arunkumaraluru.dev';
 /* Bump this (and editor-version.json) whenever the editor or the article template changes. */
 const EDITOR_VERSION = '20261165';
 const TRACKS = { journey: 'My journey', research: 'My research' };

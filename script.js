@@ -219,7 +219,7 @@ contactForm?.addEventListener('submit', async event => {
       body: JSON.stringify({
         access_key: FORM_ACCESS_KEY,
         subject: `Portfolio message from ${name}`,
-        from_name: 'arun949.github.io',
+        from_name: 'arunkumaraluru.dev',
         name,
         email,
         replyto: email,

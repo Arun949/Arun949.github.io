@@ -2,7 +2,7 @@
 
 Personal site and blog of Arunkumar Aluru, AI Engineer Intern at Matvi Consulting and Master's student in Artificial Intelligence Systems at EPITA.
 
-**Live:** [arun949.github.io](https://arun949.github.io)
+**Live:** [arunkumaraluru.dev](https://arunkumaraluru.dev)
 
 ## Stack
 
@@ -40,7 +40,7 @@ sitemap.xml, robots.txt    Search engine hints
 
 ## Writing a new post
 
-Use the private editor at [`/write.html`](https://arun949.github.io/write.html) (it is not linked publicly; a **Write** button appears in the blog header once your browser is connected).
+Use the private editor at [`/write.html`](https://arunkumaraluru.dev/write.html) (it is not linked publicly; a **Write** button appears in the blog header once your browser is connected).
 
 1. **Connect once per browser.** Create a fine-grained GitHub token with access to only this repository and **Contents: Read and write**, then paste it on the Write page. It is stored only in that browser's local storage. Revoke it any time at github.com/settings/personal-access-tokens.
 2. **Write.** Title, which track(s) it belongs to (My journey, My research, or both), topic, summary, optional cover image, and the post in simple Markdown, with a live preview. Drafts autosave in the browser.
