@@ -73,7 +73,7 @@ Posts published from the Write page update `articles.json`, `feed.xml` and `site
 
 ## Visitor statistics
 
-Create a free account at goatcounter.com (no cookies, no consent banner needed), then put your site code in `GOATCOUNTER_CODE` near the top of the features section in `script.js`.
+Create a free account at goatcounter.com (no cookies, no consent banner needed), then put your site code in `GOATCOUNTER_CODE` near the top of the features section in `script.js`. Besides page views it then records anonymous events: `bot/<id>` (question answered), `bot-miss/<question>` (question the bot could not answer, with emails and phone numbers removed), `out/<site>` (GitHub, LinkedIn, IEEE clicks), `click/cv-pdf`, `click/email`, `contact/sent`, and `palette/<action>`.
 
 ## Local preview
 

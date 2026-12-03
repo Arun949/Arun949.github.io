@@ -3,7 +3,7 @@
 
 const SITE = 'https://arunkumaraluru.dev';
 /* Bump this (and editor-version.json) whenever the editor or the article template changes. */
-const EDITOR_VERSION = '20261176';
+const EDITOR_VERSION = '20261177';
 const TRACKS = { journey: 'My journey', research: 'My research' };
 
 /* ------------------------------------------------------------------ */

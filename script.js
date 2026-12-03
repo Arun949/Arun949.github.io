@@ -231,6 +231,7 @@ contactForm?.addEventListener('submit', async event => {
     if (!response.ok || result.success === false) throw new Error(result.message || `HTTP ${response.status}`);
     contactForm.reset();
     contactForm.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+    track('contact/sent', 'Contact form sent');
     setFormStatus(tr(`Thank you, ${name.split(' ')[0]}! Your message has been sent. I'll reply to ${email} soon.`, `Merci, ${name.split(' ')[0]} ! Votre message a bien été envoyé. Je répondrai bientôt à ${email}.`), 'success');
   } catch {
     setFormStatus(tr('Sorry, the message could not be sent right now. Please try again, or email me directly using the address below.', 'Désolé, le message n’a pas pu être envoyé. Réessayez ou écrivez-moi directement à l’adresse ci-dessous.'), 'error');
@@ -253,8 +254,28 @@ if (GOATCOUNTER_CODE && !/^(localhost|127\.)/.test(location.hostname)) {
   counter.async = true;
   counter.src = 'https://gc.zgo.at/count.js';
   counter.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
+  counter.addEventListener('load', () => { (window.__gcQueue || []).forEach(fn => fn()); window.__gcQueue = []; });
   document.head.appendChild(counter);
 }
+/* Anonymous events (no cookies): what visitors click and which bot questions go unanswered. */
+function track(name, title) {
+  if (!GOATCOUNTER_CODE) return;
+  const send = () => { try { window.goatcounter.count({ path: name, title: title || name, event: true }); } catch { /* ignore */ } };
+  if (window.goatcounter?.count) send(); else (window.__gcQueue = window.__gcQueue || []).push(send);
+}
+// Remove anything that looks like contact details before a typed question is counted.
+const scrub = text => String(text).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]').replace(/\+?\d[\d\s().-]{5,}\d/g, '[number]').trim().slice(0, 90);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  if (/\.pdf($|\?)/i.test(href)) track('click/cv-pdf', 'Downloaded CV PDF');
+  else if (/^mailto:/.test(href)) track('click/email', 'Clicked email');
+  else if (/^https?:/.test(href) && !href.includes(location.hostname)) {
+    const host = new URL(href).hostname.replace(/^www\./, '');
+    track(`out/${host}`, `Opened ${host}`);
+  }
+});
 
 /* Print buttons */
 document.querySelectorAll('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
@@ -460,6 +481,7 @@ if (navEnd) {
     const entry = shown[index];
     if (!entry) return;
     if (entry.run) {
+      track(`palette/${entry.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}`, `Palette: ${entry.title}`);
       const stay = await entry.run();
       if (!stay) dialog.close();
       return;
@@ -1007,10 +1029,12 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     typing.remove();
     let row;
     if (entry) {
+      track(`bot/${entry.id}`, `Bot answered: ${entry.q}`);
       row = add('bot', `<p>${linkify(A(entry))}</p>${chips(entry.related || [])}`);
     } else {
       row = add('bot', `<p>${linkify((isFrench && kb.fallback_fr) || kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
       if (fallbackFor) {
+        track(`bot-miss/${scrub(fallbackFor).toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)}`, `Bot could not answer: ${scrub(fallbackFor)}`);
         try { const misses = JSON.parse(sessionStorage.getItem('ask-misses') || '[]'); misses.push(fallbackFor); sessionStorage.setItem('ask-misses', JSON.stringify(misses.slice(-20))); } catch { /* ignore */ }
       }
     }
@@ -1035,7 +1059,7 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
   };
   window.openAskBot = open;
 
-  launcher.addEventListener('click', () => open());
+  launcher.addEventListener('click', () => { track('bot/open', 'Opened Ask about me'); open(); });
   document.querySelectorAll('[data-open-ask]').forEach(button => button.addEventListener('click', () => open()));
   // Show the floating launcher once the visitor scrolls past the first screen.
   const placeLauncher = () => {
