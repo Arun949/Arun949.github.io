@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261172">
+  <link rel="stylesheet" href="../styles.css?v=20261173">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,14 @@
   <main id="main-content">
     <article class="post project-page container">
       <header class="post-header"><p class="eyebrow">Case study / RAG &amp; Agents</p><h1>Business Law RAG <em>AI Assistant.</em></h1><p class="post-dek">A retrieval-augmented assistant that answers only from its documents, cites the exact page, refuses what it cannot support, and checks its own answers for faithfulness.</p><p class="project-team">Team project · Tech Tribe, GenAI Hackathon (week 26), 4 contributors</p><ul class="tags"><li>GPT-4o mini</li><li>text-embedding-3-small</li><li>FAISS</li><li>BM25</li><li>FastMCP</li><li>Gradio</li><li>PyMuPDF</li></ul><p class="post-actions "><a class="button button-solid" href="https://github.com/Arun949/Business-Law-RAG-LLM-AI-Assistant" target="_blank" rel="noopener noreferrer">View the repository ↗</a><a class="button button-outline" href="../posts/building-rag-systems.html">Read: Building RAG systems you can trust</a></p></header>
+      <section class="spec-sheet" aria-label="Project datasheet">
+        <dl class="spec-grid"><div><dt>Status</dt><dd><span class="spec-status"><span class="now-dot" aria-hidden="true"></span>Shipped</span></dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Context</dt><dd>GenAI Hackathon · Tech Tribe</dd></div><div><dt>Team</dt><dd>4 contributors</dd></div><div><dt>Headline</dt><dd>19/19 evaluation questions passed</dd></div><div><dt>Stack</dt><dd>7 tools</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Arun949/Business-Law-RAG-LLM-AI-Assistant" target="_blank" rel="noopener noreferrer">Arun949/Business-Law-RAG-LLM-AI-Assistant ↗</a></dd></div></dl>
+        <div class="spec-arch" data-arch>
+          <p class="spec-arch-label">System at a glance <span>Hover or tap a stage</span></p>
+          <ol class="spec-arch-flow"><li><button type="button" data-detail="PyMuPDF pulls text page by page and flags low-text pages" aria-pressed="true"><span>01</span>Extract</button></li><li><button type="button" data-detail="800-character sentence-boundary chunks with overlap, embedded with text-embedding-3-small into a FAISS index" aria-pressed="false"><span>02</span>Chunk and embed</button></li><li><button type="button" data-detail="Follow-up questions are rewritten into standalone queries using the chat history" aria-pressed="false"><span>03</span>Reformulate</button></li><li><button type="button" data-detail="FAISS and BM25 each return their top 20, fused with Reciprocal Rank Fusion into the best 5 excerpts" aria-pressed="false"><span>04</span>Hybrid retrieval</button></li><li><button type="button" data-detail="GPT-4o mini answers from labelled excerpts with a versioned system prompt at temperature 0" aria-pressed="false"><span>05</span>Generate</button></li><li><button type="button" data-detail="An LLM-as-judge lists every claim and checks it against the excerpts before the answer is shown" aria-pressed="false"><span>06</span>Judge</button></li></ol>
+          <p class="spec-arch-detail" aria-live="polite">PyMuPDF pulls text page by page and flags low-text pages</p>
+        </div>
+      </section>
       <div class="post-body">
         <p class="post-lead">Legal questions need answers you can verify. This assistant answers questions about business law using only a private PDF textbook, cites the exact page for every claim, refuses questions the documents cannot answer, and asks for clarification when a question is ambiguous.</p>
         <dl class="metric-grid"><div><dt>469</dt><dd>pages indexed from one business-law textbook</dd></div><div><dt>466</dt><dd>searchable chunks</dd></div><div><dt>19/19</dt><dd>evaluation questions passed</dd></div><div><dt>$0.13</dt><dd>total API cost across 681 model calls</dd></div></dl>
@@ -69,6 +77,6 @@
     </article>
   </main>
   <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="electropicks.html">ElectroPicks: A Real-time Recommender</a><a href="bike-demand-forecasting.html">Real-time Bike Demand Forecasting</a><a href="healthinsight-pipeline.html">HealthInsight: A Serverless Health-data Pipeline</a></span></footer>
-  <script src="../script.js?v=20261172"></script>
+  <script src="../script.js?v=20261173"></script>
 </body>
 </html>

@@ -631,6 +631,38 @@
   [
    "Agent workflows",
    "Workflows d’agents"
+  ],
+  [
+   "Live renewable outlook",
+   "Prévision renouvelable en direct"
+  ],
+  [
+   "How hard a small solar panel and wind turbine here could work over today and tomorrow, from live weather forecasts. Signals like this are what EnergyFlex AI uses to move energy use into clean hours.",
+   "La production qu’un petit panneau solaire et une petite éolienne pourraient atteindre ici aujourd’hui et demain, d’après les prévisions météo en direct. C’est ce type de signal qu’EnergyFlex AI utilise pour déplacer la consommation vers les heures propres."
+  ],
+  [
+   "Solar now",
+   "Solaire maintenant"
+  ],
+  [
+   "Wind now",
+   "Éolien maintenant"
+  ],
+  [
+   "Best window tomorrow",
+   "Meilleur créneau demain"
+  ],
+  [
+   "Loading the live forecast…",
+   "Chargement de la prévision en direct…"
+  ],
+  [
+   ". Output is estimated with a simple panel and turbine model, as a share of full capacity.",
+   ". La production est estimée avec un modèle simple de panneau et d’éolienne, en part de la capacité maximale."
+  ],
+  [
+   "Forecast from",
+   "Prévision fournie par"
   ]
  ],
  "attrs": [

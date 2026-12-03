@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261172">
+  <link rel="stylesheet" href="../styles.css?v=20261173">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,14 @@
   <main id="main-content">
     <article class="post project-page container">
       <header class="post-header"><p class="eyebrow">Case study / MLOps</p><h1>Real-time bike demand <em>forecasting.</em></h1><p class="post-dek">A small model inside a full production loop: every file is validated, every prediction is traced to a model version, and a new model only replaces the old one if it is at least as good.</p><p class="project-team">Team project · 5 contributors</p><ul class="tags"><li>Airflow</li><li>FastAPI</li><li>Streamlit</li><li>MLflow</li><li>Great Expectations</li><li>PostgreSQL</li><li>Grafana</li><li>Docker</li><li>GitHub Actions</li></ul><p class="post-actions "><a class="button button-solid" href="https://github.com/Arun949/Real-Time-Bike-Demand-Forecasting" target="_blank" rel="noopener noreferrer">View the repository ↗</a></p></header>
+      <section class="spec-sheet" aria-label="Project datasheet">
+        <dl class="spec-grid"><div><dt>Status</dt><dd><span class="spec-status"><span class="now-dot" aria-hidden="true"></span>Shipped</span></dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Context</dt><dd>MLOps team project</dd></div><div><dt>Team</dt><dd>5 contributors</dd></div><div><dt>Headline</dt><dd>Validated, retrained, and monitored end to end</dd></div><div><dt>Stack</dt><dd>9 tools</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Arun949/Real-Time-Bike-Demand-Forecasting" target="_blank" rel="noopener noreferrer">Arun949/Real-Time-Bike-Demand-Forecasting ↗</a></dd></div></dl>
+        <div class="spec-arch" data-arch>
+          <p class="spec-arch-label">System at a glance <span>Hover or tap a stage</span></p>
+          <ol class="spec-arch-flow"><li><button type="button" data-detail="New 10-row files arrive every minute and are validated with Great Expectations for completeness, validity, consistency, schema, and type" aria-pressed="true"><span>01</span>Ingest</button></li><li><button type="button" data-detail="Clean rows go to the database; bad rows are quarantined, scored by severity, and serious problems trigger a Teams alert" aria-pressed="false"><span>02</span>Triage</button></li><li><button type="button" data-detail="Every two minutes, new clean files are sent in one batch to the FastAPI model service, and each prediction is stored with its model version" aria-pressed="false"><span>03</span>Predict</button></li><li><button type="button" data-detail="Every hour, if enough new data has arrived, a candidate Random Forest is trained and logged to MLflow" aria-pressed="false"><span>04</span>Retrain</button></li><li><button type="button" data-detail="The candidate replaces the champion only if its R² is within 0.01 of the champion and inference stays under two seconds" aria-pressed="false"><span>05</span>Promote safely</button></li><li><button type="button" data-detail="Grafana dashboards track data quality, feature drift against the training baseline, and predictions per model version" aria-pressed="false"><span>06</span>Monitor</button></li></ol>
+          <p class="spec-arch-detail" aria-live="polite">New 10-row files arrive every minute and are validated with Great Expectations for completeness, validity, consistency, schema, and type</p>
+        </div>
+      </section>
       <div class="post-body">
         <p class="post-lead">Training a model is the easy part. This project is about everything around it: making sure bad data never reaches the model, serving predictions reliably, retraining when enough new data arrives, and noticing when the world drifts away from the training data.</p>
         <dl class="metric-grid"><div><dt>8</dt><dd>data-quality expectations on every file</dd></div><div><dt>7</dt><dd>types of data errors injected to test them</dd></div><div><dt>3</dt><dd>scheduled Airflow pipelines</dd></div><div><dt>1</dt><dd>command to start the whole stack</dd></div></dl>
@@ -66,6 +74,6 @@
     </article>
   </main>
   <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="business-law-rag.html">Business Law RAG AI Assistant</a><a href="electropicks.html">ElectroPicks: A Real-time Recommender</a><a href="healthinsight-pipeline.html">HealthInsight: A Serverless Health-data Pipeline</a></span></footer>
-  <script src="../script.js?v=20261172"></script>
+  <script src="../script.js?v=20261173"></script>
 </body>
 </html>

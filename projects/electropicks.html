@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261172">
+  <link rel="stylesheet" href="../styles.css?v=20261173">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,14 @@
   <main id="main-content">
     <article class="post project-page container">
       <header class="post-header"><p class="eyebrow">Case study / Recommender systems</p><h1>ElectroPicks: a <em>real-time recommender.</em></h1><p class="post-dek">From 22.6 million raw reviews to a live web store where every view, save, or purchase reshapes the next page, without retraining.</p><p class="project-team">Team project · 4 people. My part: the two-tower retrieval model (the deployed core), system architecture, full-dataset production runs, integration, and deployment.</p><ul class="tags"><li>PyTorch</li><li>TorchScript</li><li>FAISS</li><li>LightGBM</li><li>FastAPI</li><li>PostgreSQL</li><li>Streamlit</li><li>Docker</li></ul><p class="post-actions "><a class="button button-solid" href="https://github.com/Arun949/amazon-electronics-recs" target="_blank" rel="noopener noreferrer">View the repository ↗</a></p></header>
+      <section class="spec-sheet" aria-label="Project datasheet">
+        <dl class="spec-grid"><div><dt>Status</dt><dd><span class="spec-status"><span class="now-dot" aria-hidden="true"></span>Shipped</span></dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Context</dt><dd>Master&#39;s team project</dd></div><div><dt>Team</dt><dd>4 people</dd></div><div><dt>My role</dt><dd>Two-tower retrieval model, system architecture, deployment</dd></div><div><dt>Headline</dt><dd>27.5 ms mean live API response time</dd></div><div><dt>Stack</dt><dd>8 tools</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Arun949/amazon-electronics-recs" target="_blank" rel="noopener noreferrer">Arun949/amazon-electronics-recs ↗</a></dd></div></dl>
+        <div class="spec-arch" data-arch>
+          <p class="spec-arch-label">System at a glance <span>Hover or tap a stage</span></p>
+          <ol class="spec-arch-flow"><li><button type="button" data-detail="The user&#39;s last 20 items from PostgreSQL" aria-pressed="true"><span>01</span>History</button></li><li><button type="button" data-detail="The TorchScript user tower" aria-pressed="false"><span>02</span>Encode</button></li><li><button type="button" data-detail="FAISS top 100 across 148,000 items" aria-pressed="false"><span>03</span>Retrieve</button></li><li><button type="button" data-detail="LightGBM re-ranking, a brand cap, and optional MMR for variety" aria-pressed="false"><span>04</span>Rank and diversify</button></li><li><button type="button" data-detail="Each pick comes with a &quot;Because you viewed…&quot; reason" aria-pressed="false"><span>05</span>Explain</button></li></ol>
+          <p class="spec-arch-detail" aria-live="polite">The user&#39;s last 20 items from PostgreSQL</p>
+        </div>
+      </section>
       <figure class="post-cover project-media"><img src="../assets/projects/electropicks-demo.gif" alt="Animated demo of the ElectroPicks store: categories, a search bar, and trending electronics that update as the user browses" width="960" height="600" loading="lazy"></figure>
       <div class="post-body">
         <p class="post-lead">Most recommenders are judged on accuracy alone, and many can score well simply by showing everyone the same few bestsellers. ElectroPicks set out to build a store that is genuinely personal, covers the catalogue, and responds in real time.</p>
@@ -69,6 +77,6 @@
     </article>
   </main>
   <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="business-law-rag.html">Business Law RAG AI Assistant</a><a href="bike-demand-forecasting.html">Real-time Bike Demand Forecasting</a><a href="healthinsight-pipeline.html">HealthInsight: A Serverless Health-data Pipeline</a></span></footer>
-  <script src="../script.js?v=20261172"></script>
+  <script src="../script.js?v=20261173"></script>
 </body>
 </html>

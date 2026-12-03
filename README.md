@@ -36,7 +36,10 @@ sitemap.xml, robots.txt    Search engine hints
 - Section-aware navigation and a gentle scroll reveal that switches off under `prefers-reduced-motion`
 - Accessible by default: skip link, visible focus rings, labelled form fields, keyboard-closable menu
 - Structured data (`Person`, `BlogPosting`), Open Graph and Twitter cards, canonical URLs, sitemap
-- Mail-app contact form with a honeypot and inline validation; no third-party services or cookies
+- Contact form via Web3Forms, with a honeypot and inline validation; no cookies
+- Command palette (Ctrl/Cmd + K or /): quick actions, jump to sections, and search across posts and case studies
+- Live renewable outlook on the homepage: today's and tomorrow's estimated solar and wind output for Bretignolles-sur-Mer from the free Open-Meteo API (no key), cached for 30 minutes per visit
+- Case-study datasheets: facts from the `spec` object in `projects/src/*.json`, plus a clickable "system at a glance" strip built from the last `=>` pipeline in the body
 
 ## Writing a new post
 

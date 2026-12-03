@@ -344,98 +344,150 @@ if (postBody) {
   }
 }
 
-/* Site search: press / or Ctrl/Cmd + K, or use the search button in the header */
+/* Command palette: press / or Ctrl/Cmd + K, or use the search button in the header.
+   Empty query shows quick actions and pages; typing searches actions, pages, case studies and articles. */
 const navEnd = document.querySelector('.nav-end');
 if (navEnd) {
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const searchButton = document.createElement('button');
   searchButton.type = 'button';
   searchButton.className = 'search-toggle';
-  searchButton.setAttribute('aria-label', tr('Search the site', 'Rechercher sur le site'));
-  searchButton.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  searchButton.setAttribute('aria-label', tr('Open command palette', 'Ouvrir la palette de commandes'));
+  searchButton.setAttribute('aria-keyshortcuts', 'Control+K Meta+K /');
+  searchButton.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><kbd aria-hidden="true">${isMac ? '⌘K' : 'Ctrl K'}</kbd>`;
   navEnd.insertBefore(searchButton, navEnd.querySelector('.theme-toggle'));
 
   const dialog = document.createElement('dialog');
   dialog.className = 'search-dialog';
-  dialog.setAttribute('aria-label', tr('Search', 'Recherche'));
-  dialog.innerHTML = `<form method="dialog" class="search-form" role="search"><label class="search-label" for="site-search">${tr('Search posts, projects and pages', 'Rechercher articles, projets et pages')}</label><input id="site-search" type="search" autocomplete="off" spellcheck="false" placeholder="${tr('Try “RAG”, “forecasting”, “AWS”…', 'Essayez « RAG », « prévision », « AWS »…')}"><button class="search-close" type="submit" aria-label="${tr('Close search', 'Fermer la recherche')}">Esc</button></form><ul class="search-results" role="listbox" aria-label="${tr('Results', 'Résultats')}"></ul><p class="search-hint">${tr('Use ↑ ↓ to move and Enter to open.', 'Utilisez ↑ ↓ pour naviguer et Entrée pour ouvrir.')}</p>`;
+  dialog.setAttribute('aria-label', tr('Command palette', 'Palette de commandes'));
+  dialog.innerHTML = `<form method="dialog" class="search-form" role="search"><label class="search-label" for="site-search">${tr('Search or run a command', 'Rechercher ou lancer une commande')}</label><input id="site-search" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-results" placeholder="${tr('Try “RAG”, “dark”, “CV”, “email”…', 'Essayez « RAG », « sombre », « CV », « e-mail »…')}"><button class="search-close" type="submit" aria-label="${tr('Close', 'Fermer')}">Esc</button></form><ul class="search-results" id="palette-results" role="listbox" aria-label="${tr('Results', 'Résultats')}"></ul><p class="search-hint">${tr('↑ ↓ to move · Enter to open · Esc to close', '↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer')}</p>`;
   document.body.appendChild(dialog);
   const input = dialog.querySelector('input');
   const results = dialog.querySelector('.search-results');
+  const hint = dialog.querySelector('.search-hint');
+  const hintText = hint.textContent;
   let entries = null;
+  let shown = [];
   let active = 0;
 
+  const flash = text => { hint.textContent = text; setTimeout(() => { hint.textContent = hintText; }, 1800); };
+  const go = url => { location.href = new URL(url, SITE_ROOT).href; };
+  const home = isFrench ? 'fr/index.html' : 'index.html';
+  const actions = [
+    { title: tr('Switch to dark or light theme', 'Basculer thème clair ou sombre'), text: 'theme dark light mode sombre clair', run: () => { document.querySelector('.theme-toggle')?.click(); flash(tr('Theme switched.', 'Thème changé.')); return true; } },
+    { title: tr('Copy my email address', 'Copier mon adresse e-mail'), text: 'email mail contact copy courriel', run: async () => { try { await navigator.clipboard.writeText('aluruarunkumar19@gmail.com'); flash(tr('Email copied: aluruarunkumar19@gmail.com', 'E-mail copié : aluruarunkumar19@gmail.com')); } catch { flash('aluruarunkumar19@gmail.com'); } return true; } },
+    { title: tr('Download CV (PDF)', 'Télécharger le CV (PDF)'), text: 'cv resume pdf download curriculum', key: '↓', run: () => go(isFrench ? 'assets/Arunkumar_Aluru_CV_FR.pdf' : 'assets/Arunkumar_Aluru_CV.pdf') },
+    { title: tr('Send me a message', 'M’envoyer un message'), text: 'contact message hire form write', run: () => go(`${home}#contact`) },
+    { title: tr('Open GitHub', 'Ouvrir GitHub'), text: 'github code repositories', key: '↗', run: () => { window.open('https://github.com/Arun949', '_blank', 'noopener'); } },
+    { title: tr('Open LinkedIn', 'Ouvrir LinkedIn'), text: 'linkedin profile network', key: '↗', run: () => { window.open('https://www.linkedin.com/in/arunkumaraluru/', '_blank', 'noopener'); } },
+    { title: isFrench ? 'Read this site in English' : 'Lire ce site en français', text: 'french français english anglais language langue', run: () => go(isFrench ? 'index.html' : 'fr/index.html') },
+    { title: tr('Copy link to this page', 'Copier le lien de cette page'), text: 'share link url copy partager', run: async () => { try { await navigator.clipboard.writeText(location.href.split('#')[0]); flash(tr('Link copied.', 'Lien copié.')); } catch { flash(location.href); } return true; } }
+  ].map(a => ({ ...a, kind: tr('Action', 'Action'), group: 'actions' }));
   const staticPages = [
-    { title: tr('About', 'À propos'), kind: tr('Page', 'Page'), text: 'profile EPITA Matvi Consulting AI engineer', url: 'index.html#about' },
-    { title: tr('Journey', 'Parcours'), kind: tr('Page', 'Page'), text: 'experience education timeline Teachnook Kalasalingam', url: 'index.html#journey' },
-    { title: tr('Selected work', 'Projets'), kind: tr('Page', 'Page'), text: 'projects portfolio', url: 'index.html#work' },
-    { title: tr('Contact', 'Contact'), kind: tr('Page', 'Page'), text: 'email message hire collaborate', url: 'index.html#contact' },
-    { title: 'CV', kind: tr('Page', 'Page'), text: 'resume curriculum vitae download pdf skills experience', url: 'cv.html' },
-    { title: tr('Blog', 'Blog'), kind: tr('Page', 'Page'), text: 'articles my journey my research', url: 'blog.html' }
-  ];
+    { title: tr('About', 'À propos'), text: 'profile EPITA Matvi Consulting AI engineer right now energy forecast', url: `${home}#about` },
+    { title: tr('Journey', 'Parcours'), text: 'experience education timeline Teachnook Kalasalingam', url: `${home}#journey` },
+    { title: tr('Selected work', 'Projets'), text: 'projects portfolio', url: `${home}#work` },
+    { title: tr('Contact', 'Contact'), text: 'email message hire collaborate', url: `${home}#contact` },
+    { title: 'CV', text: 'resume curriculum vitae skills experience', url: isFrench ? 'fr/cv.html' : 'cv.html' },
+    { title: tr('Blog', 'Blog'), text: 'articles my journey my research', url: 'blog.html' }
+  ].map(p => ({ ...p, kind: tr('Page', 'Page'), group: 'pages' }));
+  const GROUPS = { actions: tr('Actions', 'Actions'), pages: tr('Jump to', 'Aller à'), work: tr('Case studies', 'Études de cas'), posts: tr('Articles', 'Articles') };
   const ensureEntries = async () => {
     if (entries) return entries;
     const [posts, projects] = await Promise.all([loadJson('articles.json'), loadJson('projects.json')]);
     entries = [
-      ...projects.map(p => ({ title: p.title, kind: tr('Case study', 'Étude de cas'), text: `${p.category} ${p.summary} ${(p.stack || []).join(' ')}`, url: p.url })),
-      ...posts.map(p => ({ title: p.title, kind: tr('Article', 'Article'), text: `${p.category || ''} ${p.summary || ''}`, url: p.url, external: p.external })),
-      ...staticPages
+      ...actions,
+      ...staticPages,
+      ...projects.map(p => ({ title: p.title, kind: tr('Case study', 'Étude de cas'), group: 'work', text: `${p.category} ${p.summary} ${(p.stack || []).join(' ')}`, url: p.url })),
+      ...posts.map(p => ({ title: p.title, kind: tr('Article', 'Article'), group: 'posts', text: `${p.category || ''} ${p.summary || ''}`, url: p.url, external: p.external }))
     ];
     return entries;
   };
   const render = list => {
     active = 0;
-    results.innerHTML = list.length
-      ? list.map((e, i) => `<li role="option" aria-selected="${i === 0}"><a href="${e.external ? escapeText(e.url) : new URL(e.url, SITE_ROOT).href}"${e.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="search-kind">${escapeText(e.kind)}</span><strong>${escapeText(e.title)}</strong></a></li>`).join('')
-      : `<li class="search-empty">${tr('No results. Try another word.', 'Aucun résultat. Essayez un autre mot.')}</li>`;
+    shown = list;
+    if (!list.length) { results.innerHTML = `<li class="search-empty">${tr('No results. Try another word.', 'Aucun résultat. Essayez un autre mot.')}</li>`; return; }
+    let html = '';
+    let last = '';
+    list.forEach((e, i) => {
+      if (e.group !== last) { html += `<li class="search-group" role="presentation">${GROUPS[e.group]}</li>`; last = e.group; }
+      const inner = e.run
+        ? `<button type="button" class="search-action" tabindex="-1" data-index="${i}"><strong>${escapeText(e.title)}</strong>${e.key ? `<span class="search-key" aria-hidden="true">${escapeText(e.key)}</span>` : ''}</button>`
+        : `<a href="${e.external ? escapeText(e.url) : new URL(e.url, SITE_ROOT).href}"${e.external ? ' target="_blank" rel="noopener noreferrer"' : ''} tabindex="-1"><span class="search-kind">${escapeText(e.kind)}</span><strong>${escapeText(e.title)}</strong></a>`;
+      html += `<li role="option" id="palette-opt-${i}" aria-selected="${i === 0}">${inner}</li>`;
+    });
+    results.innerHTML = html;
+    input.setAttribute('aria-activedescendant', 'palette-opt-0');
   };
   const search = async () => {
     const all = await ensureEntries();
     const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length) { render(all.slice(0, 8)); return; }
-    const scored = all.map(e => {
+    if (!terms.length) { render([...actions.slice(0, 4), ...staticPages]); return; }
+    const scored = all.map((e, order) => {
       const hay = `${e.title} ${e.text}`.toLowerCase();
       const title = e.title.toLowerCase();
       let score = 0;
       for (const term of terms) {
         if (!hay.includes(term)) return null;
-        score += title.includes(term) ? 3 : 1;
+        score += title.startsWith(term) ? 5 : title.includes(term) ? 3 : 1;
       }
-      return { e, score };
-    }).filter(Boolean).sort((a, b) => b.score - a.score).map(x => x.e);
-    render(scored.slice(0, 10));
+      return { e, score, order };
+    }).filter(Boolean);
+    // Keep groups together, ordered by each group's best match.
+    const best = {};
+    scored.forEach(x => { best[x.e.group] = Math.max(best[x.e.group] || 0, x.score); });
+    scored.sort((a, b) => (best[b.e.group] - best[a.e.group]) || a.e.group.localeCompare(b.e.group) || (b.score - a.score) || (a.order - b.order));
+    render(scored.slice(0, 12).map(x => x.e));
   };
   const open = () => {
     if (dialog.open) return;
     dialog.showModal();
     input.value = '';
+    hint.textContent = hintText;
     search();
     input.focus();
   };
-  const move = step => {
+  const select = index => {
     const options = [...results.querySelectorAll('[role="option"]')];
     if (!options.length) return;
-    active = (active + step + options.length) % options.length;
+    active = (index + options.length) % options.length;
     options.forEach((o, i) => o.setAttribute('aria-selected', String(i === active)));
     options[active].scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', options[active].id);
+  };
+  const runEntry = async index => {
+    const entry = shown[index];
+    if (!entry) return;
+    if (entry.run) {
+      const stay = await entry.run();
+      if (!stay) dialog.close();
+      return;
+    }
+    const link = results.querySelector(`#palette-opt-${index} a`);
+    if (link) { dialog.close(); link.click(); }
   };
   searchButton.addEventListener('click', open);
   input.addEventListener('input', search);
   input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown') { event.preventDefault(); move(1); }
-    if (event.key === 'ArrowUp') { event.preventDefault(); move(-1); }
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      const link = results.querySelector('[aria-selected="true"] a');
-      if (link) { dialog.close(); link.click(); }
-    }
+    if (event.key === 'ArrowDown') { event.preventDefault(); select(active + 1); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); select(active - 1); }
+    if (event.key === 'Enter') { event.preventDefault(); runEntry(active); }
   });
-  results.addEventListener('click', event => { if (event.target.closest('a')) dialog.close(); });
+  results.addEventListener('click', event => {
+    const action = event.target.closest('.search-action');
+    if (action) { runEntry(Number(action.dataset.index)); return; }
+    if (event.target.closest('a')) dialog.close();
+  });
+  results.addEventListener('pointermove', event => {
+    const option = event.target.closest('[role="option"]');
+    if (option) { const i = [...results.querySelectorAll('[role="option"]')].indexOf(option); if (i !== active) select(i); }
+  });
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   document.addEventListener('keydown', event => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-    if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
+    if ((event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
       event.preventDefault();
-      open();
+      dialog.open ? dialog.close() : open();
     }
   });
 }
@@ -627,3 +679,165 @@ if (window.console && !window.__hello) {
     'Curieux de savoir comment ce site fonctionne ? Du HTML, CSS et JavaScript sur GitHub Pages, avec un petit éditeur Markdown qui publie via l’API GitHub.\nCode : https://github.com/Arun949/Arun949.github.io\nParlons-en : https://arunkumaraluru.dev/fr/#contact'
   ));
 }
+
+/* ------------------------------------------------------------------ */
+/* Live renewable outlook: Open-Meteo forecast for Bretignolles-sur-Mer */
+/* ------------------------------------------------------------------ */
+const energyPanel = document.querySelector('[data-energy]');
+if (energyPanel) {
+  const chartBox = energyPanel.querySelector('[data-energy-chart]');
+  const out = name => energyPanel.querySelector(`[data-energy-out="${name}"]`);
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const PAD_T = 26, PAD_B = 26;
+  let W = 800, H = 210, lastData = null, drawn = false;
+  const locale = isFrench ? 'fr-FR' : 'en-GB';
+  const hourFmt = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
+  const dayFmt = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'Europe/Paris' });
+  const pct = v => `${Math.round(v * 100)}%`;
+  // Simple, explainable models: panel output ~ irradiance, turbine follows a cubic power curve.
+  const solarCf = ghi => Math.max(0, Math.min(1, (ghi / 1000) * 0.9));
+  const windCf = v => (v < 3 || v > 25 ? 0 : v >= 12 ? 1 : (v ** 3 - 27) / (1728 - 27));
+
+  const fail = () => { chartBox.innerHTML = `<p class="energy-status">${tr('The live forecast is unavailable right now. Try again later.', 'La prévision en direct est indisponible pour le moment.')}</p>`; };
+  const url = 'https://api.open-meteo.com/v1/forecast?latitude=46.63&longitude=-1.87&hourly=shortwave_radiation,wind_speed_100m&forecast_days=2&timezone=Europe%2FParis&wind_speed_unit=ms&timeformat=unixtime';
+
+  const build = data => {
+    lastData = data;
+    W = Math.max(280, Math.round(chartBox.clientWidth || 800));
+    H = W < 560 ? 190 : 220;
+    const h = data.hourly;
+    const n = h.time.length;
+    if (!n) return fail();
+    const pts = h.time.map((t, i) => ({ t: t * 1000, ghi: h.shortwave_radiation[i] ?? 0, wind: h.wind_speed_100m[i] ?? 0 }))
+      .map(p => ({ ...p, solar: solarCf(p.ghi), windCf: windCf(p.wind) }));
+    const x = i => (i / (n - 1)) * W;
+    const y = v => PAD_T + (1 - v) * (H - PAD_T - PAD_B);
+    const path = key => pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join('');
+    const nowIdx = Math.max(0, Math.min(n - 1, pts.findIndex(p => p.t > Date.now()) - 1));
+
+    // Best 3-hour window tomorrow by combined solar + wind output.
+    const startTomorrow = 24;
+    let bestStart = startTomorrow, bestScore = -1;
+    for (let i = startTomorrow; i + 2 < n; i++) {
+      const score = [0, 1, 2].reduce((sum, k) => sum + pts[i + k].solar + pts[i + k].windCf, 0);
+      if (score > bestScore) { bestScore = score; bestStart = i; }
+    }
+
+    const el = (tag, attrs, text) => {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text) node.textContent = text;
+      return node;
+    };
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: '0', 'aria-label': tr('Chart of estimated solar and wind output for today and tomorrow. Use the left and right arrow keys to read each hour.', 'Graphique de la production solaire et éolienne estimée pour aujourd’hui et demain. Utilisez les flèches gauche et droite pour lire chaque heure.') });
+    // Night bands where the sun gives nothing.
+    let nightStart = null;
+    pts.forEach((p, i) => {
+      const dark = p.ghi < 5;
+      if (dark && nightStart === null) nightStart = i;
+      if ((!dark || i === n - 1) && nightStart !== null) {
+        const end = dark ? i : i - 1;
+        svg.appendChild(el('rect', { class: 'night', x: x(nightStart), y: PAD_T, width: Math.max(0, x(end) - x(nightStart)), height: H - PAD_T - PAD_B }));
+        nightStart = null;
+      }
+    });
+    svg.appendChild(el('rect', { class: 'window', x: x(bestStart), y: PAD_T, width: x(bestStart + 2) - x(bestStart), height: H - PAD_T - PAD_B }));
+    [0, 0.5, 1].forEach(v => {
+      svg.appendChild(el('line', { class: 'grid', x1: 0, x2: W, y1: y(v), y2: y(v) }));
+    });
+    svg.appendChild(el('text', { class: 'tick', x: W, y: y(1) - 6, 'text-anchor': 'end' }, '100%'));
+    pts.forEach((p, i) => {
+      const hour = Number(hourFmt.format(p.t).slice(0, 2));
+      if (hour % 6 === 0) svg.appendChild(el('text', { class: 'tick', x: x(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : 'middle' }, hourFmt.format(p.t).slice(0, 2)));
+      if (hour === 0) svg.appendChild(el('text', { class: 'day', x: x(i) + (i ? 4 : 0), y: 12 }, i === 0 ? tr('Today', 'Aujourd’hui') : tr('Tomorrow', 'Demain')));
+      if (hour === 0 && i) svg.appendChild(el('line', { class: 'grid', x1: x(i), x2: x(i), y1: 0, y2: H - PAD_B }));
+    });
+    svg.appendChild(el('path', { class: 'series series-wind', d: path('windCf'), pathLength: 1 }));
+    svg.appendChild(el('path', { class: 'series series-solar', d: path('solar'), pathLength: 1 }));
+    svg.appendChild(el('line', { class: 'now-line', x1: x(nowIdx), x2: x(nowIdx), y1: PAD_T - 4, y2: H - PAD_B }));
+    svg.appendChild(el('text', { class: 'tick', x: x(nowIdx) + 4, y: PAD_T - 8 }, tr('now', 'maintenant')));
+    const cursor = el('line', { class: 'cursor', x1: 0, x2: 0, y1: PAD_T - 4, y2: H - PAD_B, visibility: 'hidden' });
+    const dotSolar = el('circle', { class: 'cursor-dot-solar', r: 3.5, visibility: 'hidden' });
+    const dotWind = el('circle', { class: 'cursor-dot-wind', r: 3.5, visibility: 'hidden' });
+    svg.append(cursor, dotSolar, dotWind);
+
+    chartBox.replaceChildren(svg);
+    energyPanel.querySelector('.energy-legend')?.remove();
+    const legend = document.createElement('p');
+    legend.className = 'energy-legend';
+    legend.innerHTML = `<span class="l-solar">${tr('Solar', 'Solaire')}</span><span class="l-wind">${tr('Wind', 'Éolien')}</span><span class="l-window">${tr('Best window', 'Meilleur créneau')}</span>`;
+    chartBox.after(legend);
+
+    const now = pts[nowIdx];
+    out('solar').innerHTML = `${pct(now.solar)}<small>${Math.round(now.ghi)} W/m²</small>`;
+    out('wind').innerHTML = `${pct(now.windCf)}<small>${now.wind.toFixed(1)} m/s ${tr('at 100 m', 'à 100 m')}</small>`;
+    const endT = pts[Math.min(n - 1, bestStart + 2)].t + 3600000;
+    out('window').innerHTML = `${hourFmt.format(pts[bestStart].t)}–${hourFmt.format(endT)}<small>${tr('average', 'moyenne')} ${pct(bestScore / 6)} ${tr('combined output', 'de production combinée')}</small>`;
+
+    let current = nowIdx;
+    const show = i => {
+      current = Math.max(0, Math.min(n - 1, i));
+      const p = pts[current];
+      cursor.setAttribute('x1', x(current)); cursor.setAttribute('x2', x(current));
+      dotSolar.setAttribute('cx', x(current)); dotSolar.setAttribute('cy', y(p.solar));
+      dotWind.setAttribute('cx', x(current)); dotWind.setAttribute('cy', y(p.windCf));
+      [cursor, dotSolar, dotWind].forEach(node => node.setAttribute('visibility', 'visible'));
+      out('readout').textContent = `${dayFmt.format(p.t)} ${hourFmt.format(p.t)} · ${tr('Solar', 'Solaire')} ${pct(p.solar)} · ${tr('Wind', 'Éolien')} ${pct(p.windCf)} (${p.wind.toFixed(1)} m/s)`;
+    };
+    const fromPointer = event => {
+      const rect = svg.getBoundingClientRect();
+      show(Math.round(((event.clientX - rect.left) / rect.width) * (n - 1)));
+    };
+    svg.addEventListener('pointermove', fromPointer);
+    svg.addEventListener('pointerdown', fromPointer);
+    svg.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); show(current + (event.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    svg.addEventListener('focus', () => show(current));
+    show(nowIdx);
+    // Draw the lines in once, on the first build only.
+    const series = svg.querySelectorAll('.series');
+    if (drawn || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    drawn = true;
+    series.forEach(sp => { sp.style.strokeDasharray = '1'; sp.style.strokeDashoffset = '1'; });
+    requestAnimationFrame(() => requestAnimationFrame(() => series.forEach(sp => {
+      sp.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1)';
+      sp.style.strokeDashoffset = '0';
+    })));
+  };
+  let resizeTimer = 0, lastWidth = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { const w = chartBox.clientWidth; if (lastData && Math.abs(w - lastWidth) > 4) { lastWidth = w; build(lastData); } }, 200);
+  }, { passive: true });
+
+  const load = () => {
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('energy-forecast') || 'null'); } catch { /* storage blocked */ }
+    if (cached && Date.now() - cached.at < 30 * 60 * 1000) { build(cached.data); return; }
+    fetch(url).then(r => (r.ok ? r.json() : Promise.reject())).then(data => {
+      try { sessionStorage.setItem('energy-forecast', JSON.stringify({ at: Date.now(), data })); } catch { /* ignore */ }
+      build(data);
+    }).catch(fail);
+  };
+  // Only fetch when the panel is close to the screen.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '400px' });
+    io.observe(energyPanel);
+  } else load();
+}
+
+/* Case-study "system at a glance": hover, focus or tap a stage to read it */
+document.querySelectorAll('[data-arch]').forEach(arch => {
+  const detail = arch.querySelector('.spec-arch-detail');
+  const buttons = [...arch.querySelectorAll('button[data-detail]')];
+  const pick = button => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    detail.textContent = button.dataset.detail;
+  };
+  buttons.forEach(button => {
+    button.addEventListener('click', () => pick(button));
+    button.addEventListener('focus', () => pick(button));
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') pick(button); });
+  });
+});

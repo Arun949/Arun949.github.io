@@ -27,6 +27,42 @@ const linkButtons = (links, cls = '') => links.length
     }).join('')}</p>`
   : '';
 
+// Datasheet block shown under the title: facts, headline result and an
+// interactive "system at a glance" strip built from the first => pipeline in the body.
+function specSheet(p) {
+  const s = p.spec || {};
+  const repo = (p.links || []).find(l => /github\.com/.test(l.url));
+  const rows = [
+    ['Status', s.status ? `<span class="spec-status"><span class="now-dot" aria-hidden="true"></span>${escapeHtml(s.status)}</span>` : ''],
+    ['Year', escapeHtml(s.year || '')],
+    ['Context', escapeHtml(s.context || '')],
+    ['Team', escapeHtml(s.team || '')],
+    ['My role', escapeHtml(s.role || '')],
+    ['Headline', escapeHtml(p.cardMetric || '')],
+    ['Stack', `${p.stack.length} tools`],
+    ['Source', repo ? `<a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.url.replace(/^https:\/\/github\.com\//, ''))} ↗</a>` : '']
+  ].filter(([, v]) => v);
+  // Use the last => pipeline in the body (the live system, when a post has several).
+  const pipelines = [[]];
+  for (const line of p.body.split('\n')) {
+    const m = line.match(/^=> ([^:]+):\s*(.+)$/);
+    if (m) pipelines[pipelines.length - 1].push({ name: m[1].trim(), detail: m[2].trim().replace(/^./, c => c.toUpperCase()) });
+    else if (line.trim() && pipelines[pipelines.length - 1].length) pipelines.push([]);
+  }
+  const stages = pipelines.filter(x => x.length).pop() || [];
+  const arch = stages.length > 2
+    ? `<div class="spec-arch" data-arch>
+          <p class="spec-arch-label">System at a glance <span>Hover or tap a stage</span></p>
+          <ol class="spec-arch-flow">${stages.map((st, i) => `<li><button type="button" data-detail="${escapeHtml(st.detail)}"${i === 0 ? ' aria-pressed="true"' : ' aria-pressed="false"'}><span>${String(i + 1).padStart(2, '0')}</span>${escapeHtml(st.name)}</button></li>`).join('')}</ol>
+          <p class="spec-arch-detail" aria-live="polite">${escapeHtml(stages[0].detail)}</p>
+        </div>`
+    : '';
+  return `
+      <section class="spec-sheet" aria-label="Project datasheet">
+        <dl class="spec-grid">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${arch ? `\n        ${arch}` : ''}
+      </section>`;
+}
+
 function renderProject(p, index) {
   const url = `${SITE}/projects/${p.slug}.html`;
   const title = escapeHtml(titleCase(p.title));
@@ -82,7 +118,7 @@ function renderProject(p, index) {
   <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><div class="nav-start"><a class="back-link" href="../index.html#work" data-back aria-label="Go back">${ARROW}</a><a class="wordmark" href="../index.html">Arunkumar<span>.</span></a></div><div class="nav-end"><a class="nav-back" href="../index.html#work">All work</a><button class="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button></div></nav></header>
   <main id="main-content">
     <article class="post project-page container">
-      <header class="post-header"><p class="eyebrow">Case study / ${escapeHtml(p.category)}</p><h1>${titleHtml}</h1><p class="post-dek">${escapeHtml(p.dek)}</p><p class="project-team">${escapeHtml(p.team)}</p><ul class="tags">${p.stack.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>${linkButtons(p.links)}</header>${figure}
+      <header class="post-header"><p class="eyebrow">Case study / ${escapeHtml(p.category)}</p><h1>${titleHtml}</h1><p class="post-dek">${escapeHtml(p.dek)}</p><p class="project-team">${escapeHtml(p.team)}</p><ul class="tags">${p.stack.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>${linkButtons(p.links)}</header>${specSheet(p)}${figure}
       <div class="post-body">
         ${markdownToHtml(p.body)}
         ${linkButtons(p.links, 'post-actions-end')}

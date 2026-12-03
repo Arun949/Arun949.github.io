@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261172">
+  <link rel="stylesheet" href="../styles.css?v=20261173">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,6 +46,14 @@
   <main id="main-content">
     <article class="post project-page container">
       <header class="post-header"><p class="eyebrow">Case study / Data engineering · AWS</p><h1>HealthInsight: a <em>serverless health-data pipeline.</em></h1><p class="post-dek">A proof of concept for a hospital consortium: raw records to a governed bronze, silver, and gold data lake on AWS, with quality gates, monitoring, and a risk lookup API, run for under a dollar a month.</p><p class="project-team">Cloud Computing &amp; Big Data course project</p><ul class="tags"><li>S3</li><li>Lambda</li><li>Glue (PySpark)</li><li>Athena</li><li>Step Functions</li><li>SageMaker</li><li>API Gateway</li><li>DynamoDB</li><li>CloudWatch</li></ul><p class="post-actions "><a class="button button-solid" href="https://github.com/Arun949/healthinsight-aws-pipeline" target="_blank" rel="noopener noreferrer">View the repository ↗</a></p></header>
+      <section class="spec-sheet" aria-label="Project datasheet">
+        <dl class="spec-grid"><div><dt>Status</dt><dd><span class="spec-status"><span class="now-dot" aria-hidden="true"></span>Shipped</span></dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Context</dt><dd>Cloud Computing &amp; Big Data course</dd></div><div><dt>Team</dt><dd>Course project</dd></div><div><dt>Headline</dt><dd>101,766 hospital encounters processed</dd></div><div><dt>Stack</dt><dd>9 tools</dd></div><div><dt>Source</dt><dd><a href="https://github.com/Arun949/healthinsight-aws-pipeline" target="_blank" rel="noopener noreferrer">Arun949/healthinsight-aws-pipeline ↗</a></dd></div></dl>
+        <div class="spec-arch" data-arch>
+          <p class="spec-arch-label">System at a glance <span>Hover or tap a stage</span></p>
+          <ol class="spec-arch-flow"><li><button type="button" data-detail="A Lambda function loads the raw CSV into the S3 bronze zone as date-partitioned JSON, while a simulator streams new records every minute" aria-pressed="true"><span>01</span>Ingest</button></li><li><button type="button" data-detail="Glue crawlers discover the schemas and register them in the Glue Data Catalog" aria-pressed="false"><span>02</span>Catalogue</button></li><li><button type="button" data-detail="A PySpark Glue job casts types, removes duplicates, derives features such as age group and readmission flags, and writes partitioned Parquet" aria-pressed="false"><span>03</span>Bronze to silver</button></li><li><button type="button" data-detail="A Lambda runs four Athena checks, and the pipeline stops if any fail" aria-pressed="false"><span>04</span>Quality gates</button></li><li><button type="button" data-detail="A second Glue job aggregates 40 patient cohorts with readmission rates from 2.4% to 20.1%" aria-pressed="false"><span>05</span>Silver to gold</button></li><li><button type="button" data-detail="Athena for analytics, and an API that returns a cohort&#39;s readmission risk and logs every request to DynamoDB" aria-pressed="false"><span>06</span>Serve</button></li></ol>
+          <p class="spec-arch-detail" aria-live="polite">A Lambda function loads the raw CSV into the S3 bronze zone as date-partitioned JSON, while a simulator streams new records every minute</p>
+        </div>
+      </section>
       <div class="post-body">
         <p class="post-lead">Hospitals want to know which diabetic patients are likely to be readmitted within 30 days. Before any model can help, the data has to be ingested, cleaned, governed, and made queryable. This project builds that foundation on AWS, using only serverless services and a strict free-tier budget.</p>
         <dl class="metric-grid"><div><dt>101,766</dt><dd>patient encounters (UCI Diabetes 130-US Hospitals)</dd></div><div><dt>22</dt><dd>AWS components wired together</dd></div><div><dt>~7 min</dt><dd>for the full daily pipeline run</dd></div><div><dt>~$0.49</dt><dd>estimated monthly cost against a $5 budget</dd></div></dl>
@@ -68,6 +76,6 @@
     </article>
   </main>
   <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="business-law-rag.html">Business Law RAG AI Assistant</a><a href="electropicks.html">ElectroPicks: A Real-time Recommender</a><a href="bike-demand-forecasting.html">Real-time Bike Demand Forecasting</a></span></footer>
-  <script src="../script.js?v=20261172"></script>
+  <script src="../script.js?v=20261173"></script>
 </body>
 </html>
