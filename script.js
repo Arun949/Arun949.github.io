@@ -453,7 +453,9 @@ if (heroCanvas && heroCanvas.getContext) {
   let lines = [];
   const colors = () => {
     const style = getComputedStyle(root);
-    return { line: style.getPropertyValue('--line').trim() || '#9ca9a1', accent: style.getPropertyValue('--acid').trim() || '#9c3d25' };
+    const paper = style.getPropertyValue('--paper').trim();
+    const dark = /^#[0-9a-f]{6}$/i.test(paper) && parseInt(paper.slice(1, 3), 16) < 90;
+    return { line: dark ? '#8fa69f' : (style.getPropertyValue('--line').trim() || '#9ca9a1'), accent: style.getPropertyValue('--acid').trim() || '#9c3d25', dark };
   };
   let palette = colors();
   const resize = () => {
@@ -487,7 +489,7 @@ if (heroCanvas && heroCanvas.getContext) {
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = l.highlight ? palette.accent : palette.line;
-      ctx.globalAlpha = l.highlight ? 0.45 : 0.28;
+      ctx.globalAlpha = palette.dark ? (l.highlight ? 0.7 : 0.32) : (l.highlight ? 0.45 : 0.28);
       ctx.lineWidth = l.highlight ? 1.6 : 1;
       ctx.stroke();
     }
