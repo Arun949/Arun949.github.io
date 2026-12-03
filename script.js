@@ -458,6 +458,8 @@ if (heroCanvas && heroCanvas.getContext) {
     return { line: dark ? '#8fa69f' : (style.getPropertyValue('--line').trim() || '#9ca9a1'), accent: style.getPropertyValue('--acid').trim() || '#9c3d25', dark };
   };
   let palette = colors();
+  const STEP = 8;
+  let points = 0;
   const resize = () => {
     const rect = hero.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -466,31 +468,55 @@ if (heroCanvas && heroCanvas.getContext) {
     heroCanvas.style.width = `${width}px`; heroCanvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const count = width < 700 ? 9 : 16;
+    points = Math.ceil(width / STEP) + 2;
     lines = Array.from({ length: count }, (_, i) => ({
       base: height * (0.18 + 0.7 * (i / (count - 1))),
       amp: 10 + Math.random() * 26,
       freq: 0.0025 + Math.random() * 0.004,
       speed: 0.00018 + Math.random() * 0.00035,
       phase: Math.random() * Math.PI * 2,
-      highlight: i === Math.floor(count * 0.62)
+      highlight: i === Math.floor(count * 0.62),
+      // Each line is an elastic string: an offset and a velocity per point.
+      off: new Float32Array(points),
+      vel: new Float32Array(points),
+      ys: new Float32Array(points)
     }));
   };
+  const REACH = 26000;   // how far the pointer's pull spreads (px squared)
   const draw = time => {
     ctx.clearRect(0, 0, width, height);
-    pointer.x += (pointer.tx - pointer.x) * 0.08;
-    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    // Ease the pointer itself so fast flicks still feel soft.
+    pointer.x += (pointer.tx - pointer.x) * 0.12;
+    pointer.y += (pointer.ty - pointer.y) * 0.12;
+    const active = pointer.tx > -1000;
     for (const l of lines) {
-      ctx.beginPath();
-      for (let x = 0; x <= width; x += 12) {
-        let y = l.base + Math.sin(x * l.freq + l.phase + time * l.speed) * l.amp + Math.sin(x * l.freq * 2.3 + time * l.speed * 1.7) * l.amp * 0.35;
-        const dx = x - pointer.x, dy = y - pointer.y;
-        const pull = Math.exp(-(dx * dx + dy * dy) / 18000);
-        y += (pointer.y - y) * pull * 0.35;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      const { off, vel, ys } = l;
+      for (let i = 0; i < points; i++) {
+        const x = i * STEP;
+        const rest = l.base + Math.sin(x * l.freq + l.phase + time * l.speed) * l.amp + Math.sin(x * l.freq * 2.3 + time * l.speed * 1.7) * l.amp * 0.35;
+        let target = 0;
+        if (active) {
+          const dx = x - pointer.x, dy = rest - pointer.y;
+          target = (pointer.y - rest) * Math.exp(-(dx * dx + dy * dy) / REACH) * 0.55;
+        }
+        // Spring toward the target, plus tension from neighbours so a pull ripples along the line.
+        const left = i > 0 ? off[i - 1] : off[i];
+        const right = i < points - 1 ? off[i + 1] : off[i];
+        vel[i] = (vel[i] + (target - off[i]) * 0.045 + (left + right - 2 * off[i]) * 0.12) * 0.9;
+        ys[i] = rest;
       }
+      for (let i = 0; i < points; i++) { off[i] += vel[i]; ys[i] += off[i]; }
+      // Smooth curve through the midpoints of each segment.
+      ctx.beginPath();
+      ctx.moveTo(0, ys[0]);
+      for (let i = 1; i < points - 1; i++) {
+        ctx.quadraticCurveTo(i * STEP, ys[i], (i + 0.5) * STEP, (ys[i] + ys[i + 1]) / 2);
+      }
+      ctx.lineTo((points - 1) * STEP, ys[points - 1]);
       ctx.strokeStyle = l.highlight ? palette.accent : palette.line;
       ctx.globalAlpha = palette.dark ? (l.highlight ? 0.7 : 0.32) : (l.highlight ? 0.45 : 0.28);
       ctx.lineWidth = l.highlight ? 1.6 : 1;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -509,8 +535,12 @@ if (heroCanvas && heroCanvas.getContext) {
   hero.addEventListener('pointermove', event => {
     const rect = hero.getBoundingClientRect();
     pointer.tx = event.clientX - rect.left; pointer.ty = event.clientY - rect.top;
+    if (pointer.x < -1000) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
   }, { passive: true });
-  hero.addEventListener('pointerleave', () => { pointer.tx = -9999; pointer.ty = -9999; });
+  const release = () => { pointer.tx = -9999; pointer.ty = -9999; };
+  hero.addEventListener('pointerleave', release);
+  hero.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') release(); });
+  hero.addEventListener('pointercancel', release);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; visible ? start() : stop(); }).observe(hero);
