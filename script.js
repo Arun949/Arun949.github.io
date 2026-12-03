@@ -956,18 +956,65 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     log.scrollTop = row.offsetHeight > log.clientHeight * 0.7 ? row.offsetTop - 12 : log.scrollHeight;
     return row;
   };
+  // Reveal an answer one word at a time. The full text is in the page from the start,
+  // so screen readers read it at once; only its visibility is animated.
+  let finishStream = null;
+  const stream = row => new Promise(resolve => {
+    const words = [];
+    const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('.ask-chips')) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const span = document.createElement('span');
+        span.className = 'ask-w';
+        span.textContent = part;
+        words.push(span);
+        frag.appendChild(span);
+      });
+      node.replaceWith(frag);
+    });
+    const extras = [...row.querySelectorAll('.ask-chips, .ask-try')];
+    extras.forEach(el => el.classList.add('ask-later'));
+    const stick = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    let i = 0, timer = 0;
+    const done = () => {
+      clearTimeout(timer);
+      words.forEach(w => w.classList.add('on'));
+      extras.forEach(el => el.classList.remove('ask-later'));
+      finishStream = null;
+      if (stick && row.offsetHeight <= log.clientHeight * 0.7) log.scrollTop = log.scrollHeight;
+      resolve();
+    };
+    finishStream = done;
+    const step = () => {
+      if (i >= words.length || document.hidden) { done(); return; }
+      words[i].classList.add('on');
+      // Pause a little longer after punctuation, like someone speaking.
+      const word = words[i++].textContent;
+      if (stick && row.offsetHeight <= log.clientHeight * 0.7) log.scrollTop = log.scrollHeight;
+      timer = setTimeout(step, /[.!?:]$/.test(word) ? 120 : /[,;]$/.test(word) ? 70 : 26);
+    };
+    step();
+  });
   const reply = async (entry, fallbackFor) => {
+    finishStream?.();
     const typing = add('bot', '<span class="ask-typing" aria-label="…"><i></i><i></i><i></i></span>');
     if (!still) await new Promise(r => setTimeout(r, 380));
     typing.remove();
+    let row;
     if (entry) {
-      add('bot', `<p>${linkify(A(entry))}</p>${chips(entry.related || [])}`);
+      row = add('bot', `<p>${linkify(A(entry))}</p>${chips(entry.related || [])}`);
     } else {
-      add('bot', `<p>${linkify((isFrench && kb.fallback_fr) || kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
+      row = add('bot', `<p>${linkify((isFrench && kb.fallback_fr) || kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
       if (fallbackFor) {
         try { const misses = JSON.parse(sessionStorage.getItem('ask-misses') || '[]'); misses.push(fallbackFor); sessionStorage.setItem('ask-misses', JSON.stringify(misses.slice(-20))); } catch { /* ignore */ }
       }
     }
+    if (!still) await stream(row);
   };
   const ask = async text => {
     const question = text.trim();
@@ -980,7 +1027,8 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     await load();
     if (!dialog.open) dialog.showModal();
     if (!log.childElementCount) {
-      add('bot', `<p>${tr('Hi! I can answer questions about Arunkumar’s work, studies, projects, and availability. Pick one or type your own.', 'Bonjour ! Je peux répondre aux questions sur le travail, les études, les projets et la disponibilité d’Arunkumar. Choisissez ou tapez votre question.')}</p>${chips(kb.starters)}`);
+      const greet = add('bot', `<p>${tr('Hi! I can answer questions about Arunkumar’s work, studies, projects, and availability. Pick one or type your own.', 'Bonjour ! Je peux répondre aux questions sur le travail, les études, les projets et la disponibilité d’Arunkumar. Choisissez ou tapez votre question.')}</p>${chips(kb.starters)}`);
+      if (!still) stream(greet);
     }
     if (question) ask(question);
     input.focus();
