@@ -851,10 +851,12 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
   if (!document.querySelector('.site-header') || document.body.classList.contains('writer-page')) return;
   const STOP = new Set('a an and are as at be been but by can could did do does for had has have he her his him how i if in into is it its me my of on or our she so tell that the their them there these they to was we were what when where which whom why will with would you your yours about please any much many some'.split(' '));
   // Words that say little about the topic on their own.
-  const GENERIC = new Set('experience work worked know use used good built build done have like any ai'.split(' ').map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)));
+  const GENERIC = new Set('experience work worked know use used good built build done have like any ai ia travail travaille fait utilise bon'.split(' ').map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)));
+  // French stop words, so questions typed on the French pages match too.
+  'a au aux avec ce ces cet cette d de des du elle en est et il ils je j la le les l leur lui ma me mes mon ne nous on ou par pas pour qu que quel quelle quels quelles sa se ses son sur ta te tes ton tu un une vos votre vous y est-ce comment combien quoi donc c'.split(' ').forEach(w => STOP.add(w));
   const norm = text => String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const stem = w => (w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && w.endsWith('ed') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
-  const tokens = text => norm(text).split(/[^a-z0-9.+#-]+/).map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w && !STOP.has(w)).map(stem);
+  const tokens = text => norm(text).split(/[^a-z0-9.+#-]+/).map(w => w.replace(/^[.-]+|[.-]+$/g, '').replace(/-(t-)?(il|elle|on)$/, '')).filter(w => w && !STOP.has(w)).map(stem);
   const near = (a, b) => {
     if (Math.abs(a.length - b.length) > 1) return false;
     let i = 0, j = 0, edits = 0;
@@ -872,7 +874,9 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     kb = await fetch(new URL('ask.json', SITE_ROOT)).then(r => r.json()).catch(() => ({ entries: [], starters: [], fallback: '' }));
     const df = new Map();
     index = kb.entries.map(e => {
-      const fields = [[new Set(tokens(e.q)), 3], [new Set(tokens(e.keys || '')), 2.2], [new Set(tokens(e.a)), 1]];
+      const fields = isFrench && e.q_fr
+        ? [[new Set([...tokens(e.q_fr), ...tokens(e.q)]), 3], [new Set(tokens(`${e.keys || ''} ${e.keys_fr || ''}`)), 2.2], [new Set([...tokens(e.a_fr), ...tokens(e.a)]), 1]]
+        : [[new Set(tokens(e.q)), 3], [new Set(tokens(e.keys || '')), 2.2], [new Set(tokens(e.a)), 1]];
       const all = new Set(fields.flatMap(([set]) => [...set]));
       all.forEach(t => df.set(t, (df.get(t) || 0) + 1));
       return { e, fields, all };
@@ -926,20 +930,22 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
   dialog.innerHTML = `
     <header class="ask-head">
       <div><p class="ask-title" id="ask-title">${tr('Ask about Arunkumar', 'Questions sur Arunkumar')}</p>
-      <p class="ask-sub">${tr('Answers come only from this site and his CV. No AI model, nothing made up.', 'Réponses (en anglais) tirées uniquement de ce site et du CV. Aucune IA, rien d’inventé.')}</p></div>
+      <p class="ask-sub">${tr('Answers come only from this site and his CV. No AI model, nothing made up.', 'Réponses tirées uniquement de ce site et du CV. Aucun modèle d’IA, rien d’inventé.')}</p></div>
       <button type="button" class="ask-close" aria-label="${tr('Close', 'Fermer')}">Esc</button>
     </header>
     <div class="ask-log" role="log" aria-live="polite"></div>
-    <form class="ask-form"><label class="visually-hidden" for="ask-input">${tr('Your question', 'Votre question')}</label><input id="ask-input" type="text" autocomplete="off" maxlength="200" placeholder="${tr('e.g. Has he worked with AWS?', 'ex. Has he worked with AWS?')}"><button type="submit" class="ask-send">${tr('Ask', 'Envoyer')}</button></form>`;
+    <form class="ask-form"><label class="visually-hidden" for="ask-input">${tr('Your question', 'Votre question')}</label><input id="ask-input" type="text" autocomplete="off" maxlength="200" placeholder="${tr('e.g. Has he worked with AWS?', 'ex. A-t-il travaillé avec AWS ?')}"><button type="submit" class="ask-send">${tr('Ask', 'Envoyer')}</button></form>`;
   document.body.appendChild(dialog);
   const log = dialog.querySelector('.ask-log');
   const input = dialog.querySelector('input');
   const byId = id => kb.entries.find(e => e.id === id);
+  const Q = e => (isFrench && e.q_fr) || e.q;
+  const A = e => (isFrench && e.a_fr) || e.a;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const chips = ids => {
     const list = ids.map(byId).filter(Boolean);
-    return list.length ? `<div class="ask-chips">${list.map(e => `<button type="button" data-ask="${escapeText(e.id)}">${escapeText(e.q)}</button>`).join('')}</div>` : '';
+    return list.length ? `<div class="ask-chips">${list.map(e => `<button type="button" data-ask="${escapeText(e.id)}">${escapeText(Q(e))}</button>`).join('')}</div>` : '';
   };
   const add = (who, html) => {
     const row = document.createElement('div');
@@ -955,9 +961,9 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     if (!still) await new Promise(r => setTimeout(r, 380));
     typing.remove();
     if (entry) {
-      add('bot', `<p>${linkify(entry.a)}</p>${chips(entry.related || [])}`);
+      add('bot', `<p>${linkify(A(entry))}</p>${chips(entry.related || [])}`);
     } else {
-      add('bot', `<p>${linkify(kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
+      add('bot', `<p>${linkify((isFrench && kb.fallback_fr) || kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
       if (fallbackFor) {
         try { const misses = JSON.parse(sessionStorage.getItem('ask-misses') || '[]'); misses.push(fallbackFor); sessionStorage.setItem('ask-misses', JSON.stringify(misses.slice(-20))); } catch { /* ignore */ }
       }
@@ -997,7 +1003,7 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     const chip = event.target.closest('[data-ask]');
     if (chip) {
       const entry = byId(chip.dataset.ask);
-      add('user', `<p>${escapeText(entry.q)}</p>`);
+      add('user', `<p>${escapeText(Q(entry))}</p>`);
       reply(entry);
       input.focus();
     }

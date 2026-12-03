@@ -40,7 +40,7 @@ sitemap.xml, robots.txt    Search engine hints
 - Contact form via Web3Forms, with a honeypot and inline validation; no cookies
 - Command palette (Ctrl/Cmd + K or /): quick actions, jump to sections, and search across posts and case studies
 - Live renewable outlook on the homepage: today's and tomorrow's estimated solar and wind output for Bretignolles-sur-Mer from the free Open-Meteo API (no key), cached for 30 minutes per visit
-- "Ask about me" bot: a small in-browser search engine over `ask.json` (no AI model, so it can't invent answers). To teach it something new, add an entry with `q` (question shown), `keys` (words people might use), `a` (answer, `[text](url)` links allowed) and `related` ids. Questions it couldn't answer this visit are kept in `sessionStorage` under `ask-misses`
+- "Ask about me" bot: a small in-browser search engine over `ask.json` (no AI model, so it can't invent answers). To teach it something new, add an entry with `q` (question shown), `keys` (words people might use), `a` (answer, `[text](url)` links allowed) and `related` ids, plus French `q_fr`, `keys_fr`, `a_fr` used on French pages. Questions it couldn't answer this visit are kept in `sessionStorage` under `ask-misses`
 - Case-study datasheets: facts from the `spec` object in `projects/src/*.json`, plus a clickable "system at a glance" strip built from the last `=>` pipeline in the body
 
 ## Writing a new post

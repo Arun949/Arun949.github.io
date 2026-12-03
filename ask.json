@@ -1,5 +1,5 @@
 {
-  "_about": "Knowledge for the 'Ask about me' bot. Every answer must come from facts already on this site or the CV. q = the question shown to visitors, keys = extra words people might use, a = the answer (supports [text](url) links, url relative to the site root).",
+  "_about": "Knowledge for the 'Ask about me' bot. Every answer must come from facts already on this site or the CV. q = the question shown to visitors, keys = extra words people might use, a = the answer (supports [text](url) links, url relative to the site root). French versions: q_fr, keys_fr, a_fr, fallback_fr (used on French pages).",
   "fallback": "I don't have that in my notes yet. The quickest way to find out is to ask Arunkumar directly: [send a message](index.html#contact) or email aluruarunkumar19@gmail.com.",
   "starters": [
     "who",
@@ -19,7 +19,10 @@
         "current-role",
         "education",
         "projects"
-      ]
+      ],
+      "q_fr": "Qui est Arunkumar ?",
+      "keys_fr": "qui es-tu presentation parcours resume profil",
+      "a_fr": "Arunkumar Aluru est un ingénieur en IA de 23 ans, basé en France. Il est stagiaire ingénieur IA chez Matvi Consulting et étudiant en Master Systèmes d’intelligence artificielle à l’EPITA, à Paris. Son travail couvre l’apprentissage automatique, les systèmes de données, la recherche d’information et l’IA générative appliquée, et il est auteur d’une publication IEEE sur la prévision des énergies renouvelables."
     },
     {
       "id": "current-role",
@@ -30,7 +33,10 @@
         "startup",
         "research",
         "education"
-      ]
+      ],
+      "q_fr": "Que fait-il en ce moment ?",
+      "keys_fr": "actuellement poste emploi travail stage stagiaire entreprise employeur maintenant aujourd'hui",
+      "a_fr": "Depuis septembre 2026, il est stagiaire ingénieur IA chez Matvi Consulting à Bretignolles-sur-Mer, où il développe des solutions d’IA concrètes dans un cabinet de conseil. En parallèle, il termine son Master à l’EPITA, développe un projet de startup d’économies d’énergie appelé EnergyFlex AI et mène des recherches sur les modèles de diffusion pour les scénarios solaires et éoliens."
     },
     {
       "id": "availability",
@@ -41,7 +47,10 @@
         "contact",
         "cv",
         "skills"
-      ]
+      ],
+      "q_fr": "Est-il ouvert aux offres d’emploi ?",
+      "keys_fr": "disponible disponibilite recrutement recruter embauche offre poste cdi temps plein quand commencer opportunites collaboration",
+      "a_fr": "Oui. Il est ouvert aux postes d’ingénieur IA et aux collaborations de recherche, et disponible à temps plein à partir de 2027, à la fin de son Master à l’EPITA. Le plus simple pour le joindre : le [formulaire de contact](fr/index.html#contact) ou l’e-mail aluruarunkumar19@gmail.com."
     },
     {
       "id": "education",
@@ -52,7 +61,10 @@
         "publication",
         "experience",
         "location"
-      ]
+      ],
+      "q_fr": "Où a-t-il étudié ?",
+      "keys_fr": "etudes formation diplome universite ecole master licence ingenieur cursus academique",
+      "a_fr": "Il suit un Master Systèmes d’intelligence artificielle à l’EPITA, à Paris (2025 à 2027) : data science pour la production, modélisation de séries temporelles, traitement du langage naturel et projets avec des entreprises partenaires. Auparavant, il a obtenu un B.Tech en intelligence artificielle et apprentissage automatique à la Kalasalingam Academy of Research and Education, au Tamil Nadu, en Inde (2021 à 2025). Son mémoire sur la prévision des énergies renouvelables a été publié lors d’une conférence IEEE."
     },
     {
       "id": "experience",
@@ -63,7 +75,10 @@
         "current-role",
         "projects",
         "cv"
-      ]
+      ],
+      "q_fr": "Quelle expérience professionnelle a-t-il ?",
+      "keys_fr": "experience parcours professionnel emplois stages historique carriere",
+      "a_fr": "Deux expériences à ce jour : stagiaire ingénieur IA chez Matvi Consulting (depuis septembre 2026) et stagiaire en apprentissage automatique chez Teachnook (2023, à distance), où il a construit un modèle atteignant 95 % de précision et l’a déployé dans une application web Flask. Il a aussi réalisé plusieurs systèmes plus ambitieux en équipe pendant ses études : voir les [projets](fr/index.html#work) ou le [CV](fr/cv.html)."
     },
     {
       "id": "location",
@@ -74,7 +89,10 @@
         "availability",
         "languages",
         "contact"
-      ]
+      ],
+      "q_fr": "Où habite-t-il ?",
+      "keys_fr": "ou habite vit ville pays france paris origine vient",
+      "a_fr": "Il vit en France, entre Bretignolles-sur-Mer, où il travaille chez Matvi Consulting, et Paris, où il étudie à l’EPITA. Avant de venir en France, il a étudié au Tamil Nadu, en Inde."
     },
     {
       "id": "languages",
@@ -84,7 +102,10 @@
       "related": [
         "location",
         "skills"
-      ]
+      ],
+      "q_fr": "Quelles langues parle-t-il ?",
+      "keys_fr": "langues parle anglais francais telugu langue maternelle",
+      "a_fr": "Anglais (niveau professionnel) et télougou (langue maternelle). Il apprend le français, une conversation à la fois. Côté programmation, il travaille surtout en Python, SQL et Java."
     },
     {
       "id": "skills",
@@ -95,7 +116,10 @@
         "llm",
         "mlops",
         "cloud"
-      ]
+      ],
+      "q_fr": "Quelles sont ses compétences ?",
+      "keys_fr": "competences outils technologies maitrise points forts sait apprentissage profond reseaux neurones vision",
+      "a_fr": "IA et données : PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, OpenCV, CUDA. Systèmes LLM : API OpenAI, RAG, FAISS, BM25, embeddings, MCP, évaluation, agents. MLOps : FastAPI, Streamlit, Airflow, MLflow, Docker, Great Expectations, Grafana. Cloud et données : AWS (SageMaker, Glue, Athena, Lambda, S3), PostgreSQL, DynamoDB, Git. Sur la page d’accueil, vous pouvez [choisir un outil](fr/index.html#skills) pour voir les projets où il l’a utilisé."
     },
     {
       "id": "llm",
@@ -106,7 +130,10 @@
         "projects",
         "skills",
         "recsys"
-      ]
+      ],
+      "q_fr": "A-t-il construit des systèmes RAG ou LLM ?",
+      "keys_fr": "generative agents assistant chatbot recherche augmentee",
+      "a_fr": "Oui. Son assistant RAG en droit des affaires répond à partir d’un manuel de 469 pages grâce à une recherche hybride FAISS et BM25, cite la page de chaque affirmation, vérifie chaque réponse avec un juge LLM et a réussi 19 questions d’évaluation sur 19. Il dispose aussi d’un mode multi-agents avec un vérificateur web via MCP. Lire l’[étude de cas](projects/business-law-rag.html) ou son article sur [des systèmes RAG fiables](posts/building-rag-systems.html) (en anglais)."
     },
     {
       "id": "recsys",
@@ -117,7 +144,10 @@
         "projects",
         "llm",
         "mlops"
-      ]
+      ],
+      "q_fr": "Parle-moi d’ElectroPicks",
+      "keys_fr": "systeme recommandation recommandations amazon classement personnalisation commerce",
+      "a_fr": "ElectroPicks est un système de recommandation en temps réel construit à partir de 22,6 millions d’avis Amazon Electronics par une équipe de quatre. Arunkumar a conçu le modèle de recherche two-tower, cœur du système déployé, ainsi que l’architecture. Le pipeline complet bat la popularité de 25 % en NDCG@10, couvre 85 % du catalogue et répond en 27,5 ms en moyenne. Voir l’[étude de cas](projects/electropicks.html) (en anglais)."
     },
     {
       "id": "mlops",
@@ -128,7 +158,10 @@
         "cloud",
         "recsys",
         "skills"
-      ]
+      ],
+      "q_fr": "A-t-il de l’expérience en MLOps ?",
+      "keys_fr": "mise en production deploiement surveillance derive reentrainement velos",
+      "a_fr": "Oui. Dans le projet d’équipe de prévision de la demande de vélos en temps réel, le système valide chaque fichier entrant avec Great Expectations, planifie prédictions et réentraînements avec Airflow, promeut les modèles en toute sécurité via le registre MLflow et suit la dérive dans Grafana, le tout lancé par une seule commande Docker Compose. Voir l’[étude de cas](projects/bike-demand-forecasting.html) (en anglais)."
     },
     {
       "id": "cloud",
@@ -139,7 +172,10 @@
         "mlops",
         "skills",
         "projects"
-      ]
+      ],
+      "q_fr": "A-t-il travaillé avec AWS ?",
+      "keys_fr": "cloud amazon sans serveur ingenierie donnees lac",
+      "a_fr": "Oui. HealthInsight est un lac de données « medallion » sans serveur sur AWS qui traite 101 766 séjours hospitaliers avec Lambda, Glue (PySpark), des contrôles qualité Athena, une orchestration Step Functions et une API de risque de réhospitalisation, pour environ 0,49 $ par mois. Voir l’[étude de cas](projects/healthinsight-pipeline.html) (en anglais)."
     },
     {
       "id": "projects",
@@ -150,7 +186,10 @@
         "llm",
         "recsys",
         "forecasting"
-      ]
+      ],
+      "q_fr": "Quels sont ses meilleurs projets ?",
+      "keys_fr": "projets realisations portfolio exemples etudes de cas",
+      "a_fr": "Quatre études de cas se distinguent : l’[assistant RAG en droit des affaires](projects/business-law-rag.html) (19/19 questions d’évaluation), [ElectroPicks](projects/electropicks.html) (recommandation en temps réel sur 22,6 M d’avis), la [prévision de la demande de vélos](projects/bike-demand-forecasting.html) (une boucle MLOps complète) et [HealthInsight](projects/healthinsight-pipeline.html) (un lac de données AWS sans serveur). On trouve aussi la prévision de la consommation électrique française (1,4 % de MAPE), la stabilité du réseau par apprentissage par renforcement et la détection de pneumonie sur radiographies."
     },
     {
       "id": "forecasting",
@@ -161,7 +200,10 @@
         "publication",
         "research",
         "mlops"
-      ]
+      ],
+      "q_fr": "Qu’a-t-il fait en prévision ?",
+      "keys_fr": "prevision previsions series temporelles demande electricite energie",
+      "a_fr": "La prévision traverse la plupart de ses travaux : production solaire et éolienne dans son article IEEE, consommation électrique française à 24-48 heures à partir des données ENTSO-E et météo (meilleur modèle à 1,4 % de MAPE), et demande de vélos dans un système MLOps en production. La page d’accueil affiche même une prévision renouvelable en direct pour Bretignolles-sur-Mer."
     },
     {
       "id": "publication",
@@ -172,7 +214,10 @@
         "research",
         "forecasting",
         "education"
-      ]
+      ],
+      "q_fr": "Qu’a-t-il publié ?",
+      "keys_fr": "publication article publie conference these memoire auteur",
+      "a_fr": "« Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI », publié à la conférence IEEE ICICNIS 2024 (International Conference on IoT Based Control Networks and Intelligent Systems). L’article compare six modèles sur dix ans de données horaires du réseau allemand, avec un LSTM en tête pour le solaire, et utilise LIME pour expliquer les prédictions. Lire le [résumé](posts/renewable-energy-paper.html) ou l’[article sur IEEE Xplore](https://ieeexplore.ieee.org/document/10823172)."
     },
     {
       "id": "research",
@@ -183,7 +228,10 @@
         "publication",
         "startup",
         "forecasting"
-      ]
+      ],
+      "q_fr": "Sur quoi porte sa recherche ?",
+      "keys_fr": "recherche recherches interets diffusion scenarios energie durable renouvelable doctorat these",
+      "a_fr": "Sa recherche porte sur l’IA au service de l’énergie durable. Sa prochaine piste : utiliser des modèles de diffusion pour générer des milliers de scénarios solaires et éoliens conjoints, y compris les semaines sombres et sans vent que l’Europe appelle « Dunkelflaute ». Lire [l’article](posts/diffusion-energy-scenarios.html) ou [comment il a choisi un sujet de recherche](posts/how-to-start-researching.html) (en anglais)."
     },
     {
       "id": "startup",
@@ -193,7 +241,10 @@
       "related": [
         "research",
         "current-role"
-      ]
+      ],
+      "q_fr": "Qu’est-ce qu’EnergyFlex AI ?",
+      "keys_fr": "startup entreprise fondateur entrepreneur economies energie petites entreprises batteries",
+      "a_fr": "EnergyFlex AI est le projet de startup d’Arunkumar : une activité d’économies d’énergie pour les petites entreprises et les bâtiments tertiaires. L’idée est née comme un logiciel d’optimisation de batteries, puis a évolué quand il a compris que les clients achètent des factures plus basses, pas un logiciel. Le plan avance par étapes : analyser les données d’énergie, les montrer dans un tableau de bord, connecter batteries et bornes de recharge, puis automatiser. Lire [où en est le projet](posts/startup-energy-savings.html) (en anglais)."
     },
     {
       "id": "cv",
@@ -203,7 +254,10 @@
       "related": [
         "experience",
         "contact"
-      ]
+      ],
+      "q_fr": "Puis-je voir son CV ?",
+      "keys_fr": "cv curriculum telecharger pdf",
+      "a_fr": "Oui : consultez le [CV en ligne](fr/cv.html) ou téléchargez le [PDF](assets/Arunkumar_Aluru_CV_FR.pdf). Une [version anglaise](cv.html) est aussi disponible."
     },
     {
       "id": "contact",
@@ -213,7 +267,10 @@
       "related": [
         "availability",
         "cv"
-      ]
+      ],
+      "q_fr": "Comment le contacter ?",
+      "keys_fr": "contacter joindre ecrire message courriel telephone numero",
+      "a_fr": "Par e-mail à aluruarunkumar19@gmail.com, via le [formulaire de contact](fr/index.html#contact), par téléphone au +33 7 66 97 76 33, ou sur [LinkedIn](https://www.linkedin.com/in/arunkumaraluru/). Son code est sur [GitHub](https://github.com/Arun949)."
     },
     {
       "id": "blog",
@@ -223,7 +280,10 @@
       "related": [
         "research",
         "startup"
-      ]
+      ],
+      "q_fr": "A-t-il un blog ?",
+      "keys_fr": "blog articles ecrit lire",
+      "a_fr": "Oui, le [blog](blog.html) (en anglais) a deux rubriques : Mon parcours (ce qu’il construit et apprend) et Ma recherche (expériences, résultats et articles)."
     },
     {
       "id": "salary",
@@ -233,7 +293,10 @@
       "related": [
         "availability",
         "contact"
-      ]
+      ],
+      "q_fr": "Quelles sont ses prétentions salariales ?",
+      "keys_fr": "salaire remuneration pretentions argent",
+      "a_fr": "Ce site n’aborde pas ce sujet. Cela dépend du poste, le mieux est d’en parler directement avec lui : [envoyer un message](fr/index.html#contact) ou écrire à aluruarunkumar19@gmail.com."
     },
     {
       "id": "age",
@@ -243,7 +306,10 @@
       "related": [
         "who",
         "education"
-      ]
+      ],
+      "q_fr": "Quel âge a-t-il ?",
+      "keys_fr": "age ans",
+      "a_fr": "Il a 23 ans."
     },
     {
       "id": "this-bot",
@@ -253,7 +319,10 @@
       "related": [
         "who",
         "llm"
-      ]
+      ],
+      "q_fr": "Comment fonctionne ce bot ?",
+      "keys_fr": "bot fonctionne marche ia vrai humain invente",
+      "a_fr": "C’est un petit moteur de recherche qui tourne dans votre navigateur. Il compare votre question à des notes tirées uniquement de ce site et du CV, puis affiche la meilleure réponse avec ses liens. Il n’y a pas de modèle d’IA, donc il ne peut rien inventer. S’il ne sait pas, il le dit."
     },
     {
       "id": "hello",
@@ -264,7 +333,10 @@
         "who",
         "projects",
         "availability"
-      ]
+      ],
+      "q_fr": "Bonjour",
+      "keys_fr": "bonjour salut coucou bonsoir",
+      "a_fr": "Bonjour ! Posez-moi vos questions sur le travail, les études, les projets, la recherche ou la disponibilité d’Arunkumar."
     },
     {
       "id": "thanks",
@@ -274,7 +346,11 @@
       "related": [
         "contact",
         "cv"
-      ]
+      ],
+      "q_fr": "Merci",
+      "keys_fr": "merci super parfait genial au revoir",
+      "a_fr": "Avec plaisir. Pour échanger avec Arunkumar lui-même, [envoyez-lui un message](fr/index.html#contact)."
     }
-  ]
+  ],
+  "fallback_fr": "Je n’ai pas encore cette information. Le plus rapide est de demander directement à Arunkumar : [envoyer un message](fr/index.html#contact) ou écrire à aluruarunkumar19@gmail.com."
 }
