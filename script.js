@@ -439,3 +439,159 @@ if (navEnd) {
     }
   });
 }
+
+/* ------------------------------------------------------------------ */
+/* Living hero: faint forecast lines that drift and lean toward the cursor */
+/* ------------------------------------------------------------------ */
+const heroCanvas = document.querySelector('.hero-canvas');
+if (heroCanvas && heroCanvas.getContext) {
+  const ctx = heroCanvas.getContext('2d');
+  const hero = heroCanvas.parentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0, height = 0, dpr = 1, running = false, frame = 0, visible = true;
+  const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+  let lines = [];
+  const colors = () => {
+    const style = getComputedStyle(root);
+    return { line: style.getPropertyValue('--line').trim() || '#9ca9a1', accent: style.getPropertyValue('--acid').trim() || '#9c3d25' };
+  };
+  let palette = colors();
+  const resize = () => {
+    const rect = hero.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width; height = rect.height;
+    heroCanvas.width = Math.round(width * dpr); heroCanvas.height = Math.round(height * dpr);
+    heroCanvas.style.width = `${width}px`; heroCanvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = width < 700 ? 9 : 16;
+    lines = Array.from({ length: count }, (_, i) => ({
+      base: height * (0.18 + 0.7 * (i / (count - 1))),
+      amp: 10 + Math.random() * 26,
+      freq: 0.0025 + Math.random() * 0.004,
+      speed: 0.00018 + Math.random() * 0.00035,
+      phase: Math.random() * Math.PI * 2,
+      highlight: i === Math.floor(count * 0.62)
+    }));
+  };
+  const draw = time => {
+    ctx.clearRect(0, 0, width, height);
+    pointer.x += (pointer.tx - pointer.x) * 0.08;
+    pointer.y += (pointer.ty - pointer.y) * 0.08;
+    for (const l of lines) {
+      ctx.beginPath();
+      for (let x = 0; x <= width; x += 12) {
+        let y = l.base + Math.sin(x * l.freq + l.phase + time * l.speed) * l.amp + Math.sin(x * l.freq * 2.3 + time * l.speed * 1.7) * l.amp * 0.35;
+        const dx = x - pointer.x, dy = y - pointer.y;
+        const pull = Math.exp(-(dx * dx + dy * dy) / 18000);
+        y += (pointer.y - y) * pull * 0.35;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = l.highlight ? palette.accent : palette.line;
+      ctx.globalAlpha = l.highlight ? 0.45 : 0.28;
+      ctx.lineWidth = l.highlight ? 1.6 : 1;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
+  const loop = time => {
+    if (!running) return;
+    draw(time);
+    frame = requestAnimationFrame(loop);
+  };
+  const start = () => { if (still || running || !visible || document.hidden) return; running = true; frame = requestAnimationFrame(loop); };
+  const stop = () => { running = false; cancelAnimationFrame(frame); };
+  resize();
+  draw(0);
+  start();
+  window.addEventListener('resize', () => { resize(); draw(performance.now()); }, { passive: true });
+  hero.addEventListener('pointermove', event => {
+    const rect = hero.getBoundingClientRect();
+    pointer.tx = event.clientX - rect.left; pointer.ty = event.clientY - rect.top;
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { pointer.tx = -9999; pointer.ty = -9999; });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; visible ? start() : stop(); }).observe(hero);
+  }
+  new MutationObserver(() => { palette = colors(); draw(performance.now()); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  darkQuery.addEventListener?.('change', () => { palette = colors(); });
+}
+
+/* ------------------------------------------------------------------ */
+/* Toolkit: pick a tool to see where it was used                       */
+/* ------------------------------------------------------------------ */
+const skillUsage = document.querySelector('.skill-usage');
+if (skillUsage) {
+  const P = {
+    rag: { name: 'Business Law RAG AI Assistant', url: 'projects/business-law-rag.html' },
+    electro: { name: 'ElectroPicks recommender', url: 'projects/electropicks.html' },
+    bike: { name: 'Real-Time Bike Demand Forecasting', url: 'projects/bike-demand-forecasting.html' },
+    health: { name: 'HealthInsight AWS pipeline', url: 'projects/healthinsight-pipeline.html' },
+    energy: { name: 'Renewable energy prediction (IEEE)', url: 'posts/renewable-energy-paper.html' },
+    pneumonia: { name: 'Pneumonia detection from X-rays', url: 'https://github.com/Arun949/Automated-Pneumonia-Detection-from-Chest-X-Rays-Using-Deep-Learning' },
+    ragpost: { name: 'Article: Building RAG systems you can trust', url: 'posts/building-rag-systems.html' }
+  };
+  const USES = {
+    pytorch: ['electro', 'pneumonia'], tensorflow: ['energy'], keras: ['energy'], sklearn: ['bike', 'health', 'energy'],
+    pandas: ['electro', 'bike', 'health', 'energy'], numpy: ['electro', 'bike', 'energy'], cuda: ['electro'],
+    openai: ['rag'], rag: ['rag', 'ragpost'], faiss: ['rag', 'electro'], bm25: ['rag', 'ragpost'], embeddings: ['rag', 'electro'],
+    mcp: ['rag'], evaluation: ['rag', 'electro'], agents: ['rag'],
+    fastapi: ['bike', 'electro'], streamlit: ['bike', 'electro'], airflow: ['bike'], mlflow: ['bike'], docker: ['bike', 'electro'],
+    gx: ['bike'], grafana: ['bike'],
+    aws: ['health'], sagemaker: ['health'], glue: ['health'], athena: ['health'], lambda: ['health'], s3: ['health'], dynamodb: ['health'],
+    postgres: ['bike', 'electro'], git: ['rag', 'electro', 'bike', 'health']
+  };
+  const buttons = document.querySelectorAll('[data-skill]');
+  const show = button => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const used = USES[button.dataset.skill] || [];
+    const label = escapeText(button.textContent);
+    skillUsage.innerHTML = used.length
+      ? `<p class="skill-usage-title">${tr('Where I used', 'Où j’ai utilisé')} <strong>${label}</strong></p><ul class="skill-usage-list">${used.map(k => {
+          const p = P[k]; const external = /^https?:/.test(p.url);
+          return `<li><a href="${external ? p.url : new URL(p.url, SITE_ROOT).href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeText(p.name)}</a></li>`;
+        }).join('')}</ul>`
+      : `<p class="skill-usage-title"><strong>${label}</strong>: ${tr('used in coursework and experiments.', 'utilisé en cours et en expérimentation.')}</p>`;
+  };
+  buttons.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => show(b)); });
+}
+
+/* ------------------------------------------------------------------ */
+/* Numbers count up when they come into view                          */
+/* ------------------------------------------------------------------ */
+const factNumbers = document.querySelectorAll('.facts dt');
+if (factNumbers.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const animate = el => {
+    const text = el.textContent.trim();
+    const m = text.match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (!m || /^\d{4}$/.test(text)) return;
+    const target = parseFloat(m[1]);
+    const decimals = (m[1].split('.')[1] || '').length;
+    const pad = m[1].length;
+    const suffix = m[2];
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0) / 1400, 1);
+      const eased = 1 - Math.pow(1 - k, 3);
+      let value = (target * eased).toFixed(decimals);
+      if (!decimals && pad > 1) value = value.padStart(pad, '0');
+      el.textContent = value + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { animate(entry.target); io.unobserve(entry.target); }
+  }), { threshold: 0.6 });
+  factNumbers.forEach(el => io.observe(el));
+}
+
+/* A small hello for curious developers */
+if (window.console && !window.__hello) {
+  window.__hello = true;
+  console.log('%cHi there 👋', 'font: 600 16px Georgia, serif; color: #9c3d25');
+  console.log(tr(
+    'Curious how this site works? It is plain HTML, CSS and JavaScript on GitHub Pages, with a small Markdown editor that publishes through the GitHub API.\nSource: https://github.com/Arun949/Arun949.github.io\nLet’s talk: https://arunkumaraluru.dev/#contact',
+    'Curieux de savoir comment ce site fonctionne ? Du HTML, CSS et JavaScript sur GitHub Pages, avec un petit éditeur Markdown qui publie via l’API GitHub.\nCode : https://github.com/Arun949/Arun949.github.io\nParlons-en : https://arunkumaraluru.dev/fr/#contact'
+  ));
+}

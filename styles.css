@@ -538,3 +538,43 @@ h2 { font: 400 clamp(2.7rem, 5vw, 5rem)/.97 var(--serif); }
   .hero-copy .hero-links { margin-top: 1.2rem; }
   .hero-copy .actions { margin-top: 1.8rem; }
 }
+
+/* ================================================================== */
+/* Creative round: living hero, Right now, interactive toolkit, motion */
+/* ================================================================== */
+.hero { isolation: isolate; }
+.hero-canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+@media (max-width: 650px) { .hero-canvas { opacity: .7; } }
+
+/* Right now */
+.now-panel { margin-top: 3.5rem; padding: 1.5rem 1.6rem; border: 1px solid var(--ink); background: var(--panel); }
+.now-label { display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; color: var(--acid); font: 500 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.now-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); animation: avail 2.4s ease-out infinite; }
+.now-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.now-list li { display: grid; gap: .35rem; align-content: start; padding-left: .9rem; border-left: 1px solid var(--line); }
+.now-kind { color: var(--muted); font: 500 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.now-list a, .now-list li > span:last-child { color: var(--ink); font: 400 1.08rem/1.3 var(--serif); }
+.now-list a { text-decoration-color: var(--acid); }
+.now-list a:hover { color: var(--acid); }
+@media (max-width: 850px) { .now-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .now-panel { margin-top: 2.5rem; padding: 1.2rem; } .now-list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .now-dot { animation: none; } }
+
+/* Interactive toolkit */
+.skill-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.skill-chips button { min-height: 34px; padding: 0 .6rem; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 500 .72rem var(--mono); cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+.skill-chips button:hover { border-color: var(--acid); color: var(--acid); }
+.skill-chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.skill-usage { min-height: 4.5rem; margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px dashed var(--ink); }
+.skill-usage-hint, .skill-usage-title { margin: 0; color: var(--muted); font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.skill-usage-title strong { color: var(--ink); }
+.skill-usage-list { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.skill-usage-list a { color: var(--ink); font: 400 1.1rem var(--serif); text-decoration-color: var(--acid); }
+.skill-usage-list a:hover { color: var(--acid); }
+
+/* Timeline: an accent line draws under each entry as it appears */
+.timeline li { position: relative; }
+.timeline li::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--night-accent); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+.timeline li.is-visible::after, html:not(.can-reveal) .timeline li::after { transform: scaleX(1); opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .timeline li::after { transition: none; } }
+@media print { .hero-canvas, .skill-usage { display: none; } }

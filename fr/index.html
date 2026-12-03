@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=20261165">
+  <link rel="stylesheet" href="../styles.css?v=20261170">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,6 +78,7 @@
 
   <main id="main-content">
     <section class="hero container" id="home">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <p class="eyebrow">Ingénieur IA · Bretignolles-sur-Mer, France</p>
         <h1>Concevoir des <em>systèmes d’IA</em> réfléchis pour des problèmes concrets.</h1>
@@ -113,6 +114,15 @@
           <div><dt>2027</dt><dd>Master prévu</dd></div>
         </dl>
       </div>
+      <aside class="now-panel reveal" aria-labelledby="now-heading">
+        <p class="now-label" id="now-heading"><span class="now-dot" aria-hidden="true"></span>En ce moment</p>
+        <ul class="now-list">
+          <li><span class="now-kind">Je construis</span><a href="../posts/startup-energy-savings.html">EnergyFlex AI, une startup d’économies d’énergie pour les PME</a></li>
+          <li><span class="now-kind">Je recherche</span><a href="../posts/diffusion-energy-scenarios.html">Des modèles de diffusion pour des scénarios solaires et éoliens</a></li>
+          <li><span class="now-kind">Je travaille</span><span>Ingénieur IA stagiaire chez Matvi Consulting</span></li>
+          <li><span class="now-kind">En apprentissage</span><span>Le français, une conversation à la fois</span></li>
+        </ul>
+      </aside>
     </section>
 
     <section class="section blog-preview-section" id="posts">
@@ -173,11 +183,12 @@
       <div class="container">
         <div class="section-heading reveal"><p class="eyebrow">04 / Outils</p><h2>Les outils qui me mènent d’une question à un système qui fonctionne.</h2></div>
         <div class="skill-grid reveal">
-          <article><h3>IA &amp; données</h3><p>PyTorch, TensorFlow, Keras, Scikit-learn, Pandas, NumPy, OpenCV, NVIDIA CUDA</p></article>
-          <article><h3>Systèmes LLM</h3><p>OpenAI API, RAG, FAISS, BM25, embeddings, MCP, evaluation, agent workflows</p></article>
-          <article><h3>MLOps &amp; applications</h3><p>FastAPI, Streamlit, Airflow, MLflow, Docker, Great Expectations, Grafana</p></article>
-          <article><h3>Cloud &amp; data engineering</h3><p>AWS, SageMaker, Glue, Athena, Lambda, S3, PostgreSQL, DynamoDB, Git</p></article>
+          <article><h3>IA &amp; données</h3><ul class="skill-chips"><li><button type="button" data-skill="pytorch">PyTorch</button></li><li><button type="button" data-skill="tensorflow">TensorFlow</button></li><li><button type="button" data-skill="keras">Keras</button></li><li><button type="button" data-skill="sklearn">Scikit-learn</button></li><li><button type="button" data-skill="pandas">Pandas</button></li><li><button type="button" data-skill="numpy">NumPy</button></li><li><button type="button" data-skill="opencv">OpenCV</button></li><li><button type="button" data-skill="cuda">NVIDIA CUDA</button></li></ul></article>
+          <article><h3>Systèmes LLM</h3><ul class="skill-chips"><li><button type="button" data-skill="openai">OpenAI API</button></li><li><button type="button" data-skill="rag">RAG</button></li><li><button type="button" data-skill="faiss">FAISS</button></li><li><button type="button" data-skill="bm25">BM25</button></li><li><button type="button" data-skill="embeddings">Embeddings</button></li><li><button type="button" data-skill="mcp">MCP</button></li><li><button type="button" data-skill="evaluation">Évaluation</button></li><li><button type="button" data-skill="agents">Workflows d’agents</button></li></ul></article>
+          <article><h3>MLOps &amp; applications</h3><ul class="skill-chips"><li><button type="button" data-skill="fastapi">FastAPI</button></li><li><button type="button" data-skill="streamlit">Streamlit</button></li><li><button type="button" data-skill="airflow">Airflow</button></li><li><button type="button" data-skill="mlflow">MLflow</button></li><li><button type="button" data-skill="docker">Docker</button></li><li><button type="button" data-skill="gx">Great Expectations</button></li><li><button type="button" data-skill="grafana">Grafana</button></li></ul></article>
+          <article><h3>Cloud &amp; data engineering</h3><ul class="skill-chips"><li><button type="button" data-skill="aws">AWS</button></li><li><button type="button" data-skill="sagemaker">SageMaker</button></li><li><button type="button" data-skill="glue">Glue</button></li><li><button type="button" data-skill="athena">Athena</button></li><li><button type="button" data-skill="lambda">Lambda</button></li><li><button type="button" data-skill="s3">S3</button></li><li><button type="button" data-skill="postgres">PostgreSQL</button></li><li><button type="button" data-skill="dynamodb">DynamoDB</button></li><li><button type="button" data-skill="git">Git</button></li></ul></article>
         </div>
+        <div class="skill-usage reveal" aria-live="polite"><p class="skill-usage-hint">Choisissez un outil pour voir où je l’ai utilisé.</p></div>
       </div>
     </section>
 
@@ -285,6 +296,6 @@
     <span>© <span data-year>2026</span> Arunkumar Aluru</span>
     <span class="footer-links"><a href="../blog.html">Blog</a><a href="https://github.com/Arun949" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home">Retour en haut</a></span>
   </footer>
-  <script src="../script.js?v=20261165"></script>
+  <script src="../script.js?v=20261170"></script>
 </body>
 </html>
