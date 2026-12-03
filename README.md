@@ -19,6 +19,7 @@ feed.xml                   RSS feed of the blog
 blog.html                  "Let's talk about" blog: My journey and My research tracks, rendered from articles.json
 posts/*.html               One file per article
 articles.json              Blog article list, written by the editor
+ask.json                   Knowledge for the "Ask about me" bot
 write.html, write.js       Private editor that publishes posts to this repository
 write-core.js              Markdown + article template, shared by the editor and scripts/build-posts.js
 posts/src/*.json           Editable source for each post
@@ -39,6 +40,7 @@ sitemap.xml, robots.txt    Search engine hints
 - Contact form via Web3Forms, with a honeypot and inline validation; no cookies
 - Command palette (Ctrl/Cmd + K or /): quick actions, jump to sections, and search across posts and case studies
 - Live renewable outlook on the homepage: today's and tomorrow's estimated solar and wind output for Bretignolles-sur-Mer from the free Open-Meteo API (no key), cached for 30 minutes per visit
+- "Ask about me" bot: a small in-browser search engine over `ask.json` (no AI model, so it can't invent answers). To teach it something new, add an entry with `q` (question shown), `keys` (words people might use), `a` (answer, `[text](url)` links allowed) and `related` ids. Questions it couldn't answer this visit are kept in `sessionStorage` under `ask-misses`
 - Case-study datasheets: facts from the `spec` object in `projects/src/*.json`, plus a clickable "system at a glance" strip built from the last `=>` pipeline in the body
 
 ## Writing a new post

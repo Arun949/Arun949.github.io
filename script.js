@@ -377,6 +377,7 @@ if (navEnd) {
     { title: tr('Switch to dark or light theme', 'Basculer thème clair ou sombre'), text: 'theme dark light mode sombre clair', run: () => { document.querySelector('.theme-toggle')?.click(); flash(tr('Theme switched.', 'Thème changé.')); return true; } },
     { title: tr('Copy my email address', 'Copier mon adresse e-mail'), text: 'email mail contact copy courriel', run: async () => { try { await navigator.clipboard.writeText('aluruarunkumar19@gmail.com'); flash(tr('Email copied: aluruarunkumar19@gmail.com', 'E-mail copié : aluruarunkumar19@gmail.com')); } catch { flash('aluruarunkumar19@gmail.com'); } return true; } },
     { title: tr('Download CV (PDF)', 'Télécharger le CV (PDF)'), text: 'cv resume pdf download curriculum', key: '↓', run: () => go(isFrench ? 'assets/Arunkumar_Aluru_CV_FR.pdf' : 'assets/Arunkumar_Aluru_CV.pdf') },
+    { title: tr('Ask a question about me', 'Me poser une question'), text: 'ask question bot chat about who skills experience available', key: '?', run: () => { const q = input.value.trim(); dialog.close(); window.openAskBot?.(q.length > 12 ? q : ''); } },
     { title: tr('Send me a message', 'M’envoyer un message'), text: 'contact message hire form write', run: () => go(`${home}#contact`) },
     { title: tr('Open GitHub', 'Ouvrir GitHub'), text: 'github code repositories', key: '↗', run: () => { window.open('https://github.com/Arun949', '_blank', 'noopener'); } },
     { title: tr('Open LinkedIn', 'Ouvrir LinkedIn'), text: 'linkedin profile network', key: '↗', run: () => { window.open('https://www.linkedin.com/in/arunkumaraluru/', '_blank', 'noopener'); } },
@@ -841,3 +842,173 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
     button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') pick(button); });
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* Ask about me: a small search engine over ask.json, no AI model.     */
+/* Answers only come from notes written from this site and the CV.     */
+/* ------------------------------------------------------------------ */
+(() => {
+  if (!document.querySelector('.site-header') || document.body.classList.contains('writer-page')) return;
+  const STOP = new Set('a an and are as at be been but by can could did do does for had has have he her his him how i if in into is it its me my of on or our she so tell that the their them there these they to was we were what when where which whom why will with would you your yours about please any much many some'.split(' '));
+  // Words that say little about the topic on their own.
+  const GENERIC = new Set('experience work worked know use used good built build done have like any ai'.split(' ').map(w => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w)));
+  const norm = text => String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const stem = w => (w.length > 5 && w.endsWith('ing') ? w.slice(0, -3) : w.length > 4 && w.endsWith('ed') ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+  const tokens = text => norm(text).split(/[^a-z0-9.+#-]+/).map(w => w.replace(/^[.-]+|[.-]+$/g, '')).filter(w => w && !STOP.has(w)).map(stem);
+  const near = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0, j = 0, edits = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++edits > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return edits + (a.length - i) + (b.length - j) <= 1;
+  };
+
+  let kb = null, index = null;
+  const load = async () => {
+    if (kb) return kb;
+    kb = await fetch(new URL('ask.json', SITE_ROOT)).then(r => r.json()).catch(() => ({ entries: [], starters: [], fallback: '' }));
+    const df = new Map();
+    index = kb.entries.map(e => {
+      const fields = [[new Set(tokens(e.q)), 3], [new Set(tokens(e.keys || '')), 2.2], [new Set(tokens(e.a)), 1]];
+      const all = new Set(fields.flatMap(([set]) => [...set]));
+      all.forEach(t => df.set(t, (df.get(t) || 0) + 1));
+      return { e, fields, all };
+    });
+    const n = index.length;
+    index.idf = t => Math.log(1 + n / (df.get(t) || n));
+    index.vocab = [...df.keys()];
+    return kb;
+  };
+  const answer = question => {
+    let q = tokens(question);
+    // Fix small typos against the known vocabulary ("experiance" -> "experience").
+    q = q.map(t => (t.length >= 5 && !index.vocab.includes(t) ? index.vocab.find(v => near(t, v)) || t : t));
+    if (!q.length) return null;
+    let best = null, bestScore = 0;
+    const specific = q.some(t => !GENERIC.has(t));
+    for (const item of index) {
+      let score = 0, strong = false;
+      for (const t of q) {
+        let w = 0;
+        for (const [set, weight] of item.fields) {
+          if (set.has(t) || (t.length >= 4 && [...set].some(s => s.length >= 4 && (s.startsWith(t) || t.startsWith(s))))) w = Math.max(w, weight);
+        }
+        if (GENERIC.has(t) && specific) w *= 0.4; else if (w >= 2.2) strong = true;
+        score += w * index.idf(t);
+      }
+      if (!strong) continue;
+      if (score > bestScore) { bestScore = score; best = item.e; }
+    }
+    return bestScore >= 2.4 ? best : null;
+  };
+
+  const linkify = text => escapeText(text)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
+      const external = /^https?:/.test(url);
+      const href = external ? url : new URL(url, SITE_ROOT).href;
+      return `<a href="${href}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+    })
+    .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+[a-z])/g, '$1<a href="mailto:$2">$2</a>');
+
+  const launcher = document.createElement('button');
+  launcher.type = 'button';
+  launcher.className = 'ask-launcher';
+  launcher.setAttribute('aria-haspopup', 'dialog');
+  launcher.innerHTML = `<span class="ask-launcher-dot" aria-hidden="true"></span>${tr('Ask about me', 'Me poser une question')}`;
+  document.body.appendChild(launcher);
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ask-dialog';
+  dialog.setAttribute('aria-labelledby', 'ask-title');
+  dialog.innerHTML = `
+    <header class="ask-head">
+      <div><p class="ask-title" id="ask-title">${tr('Ask about Arunkumar', 'Questions sur Arunkumar')}</p>
+      <p class="ask-sub">${tr('Answers come only from this site and his CV. No AI model, nothing made up.', 'Réponses (en anglais) tirées uniquement de ce site et du CV. Aucune IA, rien d’inventé.')}</p></div>
+      <button type="button" class="ask-close" aria-label="${tr('Close', 'Fermer')}">Esc</button>
+    </header>
+    <div class="ask-log" role="log" aria-live="polite"></div>
+    <form class="ask-form"><label class="visually-hidden" for="ask-input">${tr('Your question', 'Votre question')}</label><input id="ask-input" type="text" autocomplete="off" maxlength="200" placeholder="${tr('e.g. Has he worked with AWS?', 'ex. Has he worked with AWS?')}"><button type="submit" class="ask-send">${tr('Ask', 'Envoyer')}</button></form>`;
+  document.body.appendChild(dialog);
+  const log = dialog.querySelector('.ask-log');
+  const input = dialog.querySelector('input');
+  const byId = id => kb.entries.find(e => e.id === id);
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const chips = ids => {
+    const list = ids.map(byId).filter(Boolean);
+    return list.length ? `<div class="ask-chips">${list.map(e => `<button type="button" data-ask="${escapeText(e.id)}">${escapeText(e.q)}</button>`).join('')}</div>` : '';
+  };
+  const add = (who, html) => {
+    const row = document.createElement('div');
+    row.className = `ask-msg ask-${who}`;
+    row.innerHTML = html;
+    log.appendChild(row);
+    // Long answers: show their start. Short ones: stick to the bottom.
+    log.scrollTop = row.offsetHeight > log.clientHeight * 0.7 ? row.offsetTop - 12 : log.scrollHeight;
+    return row;
+  };
+  const reply = async (entry, fallbackFor) => {
+    const typing = add('bot', '<span class="ask-typing" aria-label="…"><i></i><i></i><i></i></span>');
+    if (!still) await new Promise(r => setTimeout(r, 380));
+    typing.remove();
+    if (entry) {
+      add('bot', `<p>${linkify(entry.a)}</p>${chips(entry.related || [])}`);
+    } else {
+      add('bot', `<p>${linkify(kb.fallback)}</p><p class="ask-try">${tr('You could try:', 'Essayez :')}</p>${chips(kb.starters.slice(0, 4))}`);
+      if (fallbackFor) {
+        try { const misses = JSON.parse(sessionStorage.getItem('ask-misses') || '[]'); misses.push(fallbackFor); sessionStorage.setItem('ask-misses', JSON.stringify(misses.slice(-20))); } catch { /* ignore */ }
+      }
+    }
+  };
+  const ask = async text => {
+    const question = text.trim();
+    if (!question) return;
+    await load();
+    add('user', `<p>${escapeText(question)}</p>`);
+    reply(answer(question), question);
+  };
+  const open = async question => {
+    await load();
+    if (!dialog.open) dialog.showModal();
+    if (!log.childElementCount) {
+      add('bot', `<p>${tr('Hi! I can answer questions about Arunkumar’s work, studies, projects, and availability. Pick one or type your own.', 'Bonjour ! Je peux répondre aux questions sur le travail, les études, les projets et la disponibilité d’Arunkumar. Choisissez ou tapez votre question.')}</p>${chips(kb.starters)}`);
+    }
+    if (question) ask(question);
+    input.focus();
+  };
+  window.openAskBot = open;
+
+  launcher.addEventListener('click', () => open());
+  document.querySelectorAll('[data-open-ask]').forEach(button => button.addEventListener('click', () => open()));
+  // Show the floating launcher once the visitor scrolls past the first screen.
+  const placeLauncher = () => {
+    const away = window.scrollY < window.innerHeight * 0.6;
+    launcher.classList.toggle('is-away', away);
+    launcher.toggleAttribute('inert', away);
+  };
+  placeLauncher();
+  window.addEventListener('scroll', placeLauncher, { passive: true });
+  dialog.querySelector('.ask-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) { dialog.close(); return; }
+    const chip = event.target.closest('[data-ask]');
+    if (chip) {
+      const entry = byId(chip.dataset.ask);
+      add('user', `<p>${escapeText(entry.q)}</p>`);
+      reply(entry);
+      input.focus();
+    }
+  });
+  dialog.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    ask(input.value);
+    input.value = '';
+  });
+  dialog.addEventListener('close', () => launcher.focus({ preventScroll: true }));
+  // Keep the launcher out of the way of the sticky contact button on very small screens.
+  const sticky = document.querySelector('.sticky-contact');
+  if (sticky) new MutationObserver(() => launcher.classList.toggle('with-contact', !sticky.hidden)).observe(sticky, { attributes: true, attributeFilter: ['hidden'] });
+})();

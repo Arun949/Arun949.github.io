@@ -1,0 +1,280 @@
+{
+  "_about": "Knowledge for the 'Ask about me' bot. Every answer must come from facts already on this site or the CV. q = the question shown to visitors, keys = extra words people might use, a = the answer (supports [text](url) links, url relative to the site root).",
+  "fallback": "I don't have that in my notes yet. The quickest way to find out is to ask Arunkumar directly: [send a message](index.html#contact) or email aluruarunkumar19@gmail.com.",
+  "starters": [
+    "who",
+    "current-role",
+    "availability",
+    "projects",
+    "skills",
+    "contact"
+  ],
+  "entries": [
+    {
+      "id": "who",
+      "q": "Who is Arunkumar?",
+      "keys": "who are you about introduce yourself tell me summary background overview arunkumar aluru",
+      "a": "Arunkumar Aluru is an AI engineer, 23, based in France. He is an AI Engineer Intern at Matvi Consulting and a Master's student in Artificial Intelligence Systems at EPITA in Paris. His work spans machine learning, data systems, retrieval, and applied generative AI, and he is a published IEEE author on renewable energy forecasting.",
+      "related": [
+        "current-role",
+        "education",
+        "projects"
+      ]
+    },
+    {
+      "id": "current-role",
+      "q": "What is he doing right now?",
+      "keys": "current job work now currently matvi consulting intern internship position role employer company today",
+      "a": "Since September 2026 he has been an AI Engineer Intern at Matvi Consulting in Bretignolles-sur-Mer, developing practical AI solutions in a consulting environment. Alongside that he is completing his Master's at EPITA, building an energy-savings startup idea called EnergyFlex AI, and researching diffusion models for solar and wind scenarios.",
+      "related": [
+        "startup",
+        "research",
+        "education"
+      ]
+    },
+    {
+      "id": "availability",
+      "q": "Is he open to job offers?",
+      "keys": "available availability hire hiring job offer roles position open recruit recruiter full-time fulltime when start opportunities collaborate collaboration",
+      "a": "Yes. He is open to AI engineering roles and research collaborations, and available full-time from 2027, when his Master's at EPITA finishes. The best way to reach him is the [contact form](index.html#contact) or email aluruarunkumar19@gmail.com.",
+      "related": [
+        "contact",
+        "cv",
+        "skills"
+      ]
+    },
+    {
+      "id": "education",
+      "q": "Where did he study?",
+      "keys": "education study studies degree university college school master masters bachelor btech b.tech epita kalasalingam academic qualification graduate graduation",
+      "a": "He is doing a Master's in Artificial Intelligence Systems at EPITA in Paris (2025 to 2027), covering data science for production, time-series modelling, NLP, and industry projects. Before that he earned a B.Tech in Artificial Intelligence and Machine Learning at Kalasalingam Academy of Research and Education in Tamil Nadu, India (2021 to 2025). His thesis on renewable energy prediction was published at an IEEE conference.",
+      "related": [
+        "publication",
+        "experience",
+        "location"
+      ]
+    },
+    {
+      "id": "experience",
+      "q": "What work experience does he have?",
+      "keys": "experience work history jobs internships teachnook previous past career employment professional",
+      "a": "Two roles so far: AI Engineer Intern at Matvi Consulting (since September 2026), and Machine Learning Intern at Teachnook (2023, remote), where he built a model that reached 95% accuracy and deployed it behind a Flask web app. He has also built several larger team systems during his studies; see [selected work](index.html#work) or the [CV](cv.html).",
+      "related": [
+        "current-role",
+        "projects",
+        "cv"
+      ]
+    },
+    {
+      "id": "location",
+      "q": "Where is he based?",
+      "keys": "where live location based city country france paris bretignolles from origin hometown india",
+      "a": "He is based in France, between Bretignolles-sur-Mer, where he works at Matvi Consulting, and Paris, where he studies at EPITA. Before moving to France he studied in Tamil Nadu, India.",
+      "related": [
+        "availability",
+        "languages",
+        "contact"
+      ]
+    },
+    {
+      "id": "languages",
+      "q": "Which languages does he speak?",
+      "keys": "languages speak english french telugu francais fluent native spoken",
+      "a": "English (professional) and Telugu (native). He is learning French, one conversation at a time. Programming-wise he works mainly in Python, SQL, and Java.",
+      "related": [
+        "location",
+        "skills"
+      ]
+    },
+    {
+      "id": "skills",
+      "q": "What are his main skills?",
+      "keys": "skills stack tools technologies tech toolkit expertise good at know strengths programming frameworks libraries python sql java pytorch tensorflow keras scikit-learn sklearn pandas numpy opencv cuda deep learning neural networks machine ml computer vision nlp docker fastapi streamlit airflow mlflow grafana postgresql dynamodb git",
+      "a": "AI and data: PyTorch, TensorFlow, Keras, scikit-learn, Pandas, NumPy, OpenCV, CUDA. LLM systems: OpenAI API, RAG, FAISS, BM25, embeddings, MCP, evaluation, agents. MLOps: FastAPI, Streamlit, Airflow, MLflow, Docker, Great Expectations, Grafana. Cloud and data: AWS (SageMaker, Glue, Athena, Lambda, S3), PostgreSQL, DynamoDB, Git. On the homepage you can [pick a tool](index.html#skills) to see the projects where he used it.",
+      "related": [
+        "llm",
+        "mlops",
+        "cloud"
+      ]
+    },
+    {
+      "id": "llm",
+      "q": "Has he built RAG or LLM systems?",
+      "keys": "rag llm gpt openai retrieval generative genai chatbot agents agent langchain faiss bm25 embeddings mcp hallucination hackathon tech tribe",
+      "a": "Yes. His Business Law RAG AI Assistant answers questions from a 469-page textbook with hybrid FAISS and BM25 retrieval, cites the page for every claim, checks each answer with an LLM judge, and passed 19 of 19 evaluation questions. It also has a multi-agent mode with a web fact-checker over MCP. Read the [case study](projects/business-law-rag.html) or his article on [building RAG systems you can trust](posts/building-rag-systems.html).",
+      "related": [
+        "projects",
+        "skills",
+        "recsys"
+      ]
+    },
+    {
+      "id": "recsys",
+      "q": "Tell me about ElectroPicks",
+      "keys": "electropicks recommender recommendation amazon two-tower retrieval lightgbm ranking personalisation personalization ecommerce",
+      "a": "ElectroPicks is a real-time recommender built from 22.6 million Amazon Electronics reviews by a team of four. Arunkumar built the two-tower retrieval model, which is the deployed core, and the system architecture. The full pipeline beat popularity by 25% on NDCG@10, covered 85% of the catalogue, and answers in 27.5 ms on average. See the [case study](projects/electropicks.html).",
+      "related": [
+        "projects",
+        "llm",
+        "mlops"
+      ]
+    },
+    {
+      "id": "mlops",
+      "q": "Does he have MLOps experience?",
+      "keys": "mlops production deployment deploy pipeline airflow mlflow monitoring drift retraining ci cd docker grafana great expectations bike",
+      "a": "Yes. In the Real-Time Bike Demand Forecasting team project, the system validates every incoming file with Great Expectations, schedules prediction and retraining with Airflow, promotes models safely through the MLflow registry, and tracks drift in Grafana, all started with one Docker Compose command. See the [case study](projects/bike-demand-forecasting.html).",
+      "related": [
+        "cloud",
+        "recsys",
+        "skills"
+      ]
+    },
+    {
+      "id": "cloud",
+      "q": "Has he worked with AWS?",
+      "keys": "aws cloud amazon web services serverless glue athena lambda s3 sagemaker step functions data engineering data lake healthinsight",
+      "a": "Yes. HealthInsight is a serverless medallion data lake on AWS that processes 101,766 hospital encounters with Lambda, Glue (PySpark), Athena quality gates, Step Functions orchestration, and a readmission-risk API, for about $0.49 a month. See the [case study](projects/healthinsight-pipeline.html).",
+      "related": [
+        "mlops",
+        "skills",
+        "projects"
+      ]
+    },
+    {
+      "id": "projects",
+      "q": "What are his best projects?",
+      "keys": "projects portfolio work built build examples best showcase case studies repositories",
+      "a": "Four case studies stand out: the [Business Law RAG AI Assistant](projects/business-law-rag.html) (19/19 evaluation questions), [ElectroPicks](projects/electropicks.html) (a real-time recommender on 22.6M reviews), [Real-Time Bike Demand Forecasting](projects/bike-demand-forecasting.html) (a full MLOps loop), and [HealthInsight](projects/healthinsight-pipeline.html) (a serverless AWS data lake). Others include French electricity demand forecasting (1.4% MAPE), grid stability with reinforcement learning, and pneumonia detection from X-rays.",
+      "related": [
+        "llm",
+        "recsys",
+        "forecasting"
+      ]
+    },
+    {
+      "id": "forecasting",
+      "q": "What has he done in forecasting?",
+      "keys": "forecasting forecast time series timeseries prediction demand electricity energy lstm arima entso-e mape",
+      "a": "Forecasting runs through most of his work: solar and wind generation forecasting in his IEEE paper, 24 to 48 hour French electricity demand forecasts from ENTSO-E and weather data (best model at 1.4% MAPE), and bike demand forecasting in a production MLOps setup. The homepage even shows a live renewable outlook for Bretignolles-sur-Mer.",
+      "related": [
+        "publication",
+        "research",
+        "mlops"
+      ]
+    },
+    {
+      "id": "publication",
+      "q": "What did he publish?",
+      "keys": "publication paper published ieee icicnis research paper conference thesis article journal author",
+      "a": "\"Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI\", published at the 2024 IEEE International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS). It compares six models on ten years of hourly German grid data, with an LSTM leading on solar, and uses LIME to explain predictions. Read the [summary](posts/renewable-energy-paper.html) or the [paper on IEEE Xplore](https://ieeexplore.ieee.org/document/10823172).",
+      "related": [
+        "research",
+        "forecasting",
+        "education"
+      ]
+    },
+    {
+      "id": "research",
+      "q": "What is he researching?",
+      "keys": "research interests researching diffusion models generative scenarios dunkelflaute sustainable energy renewable solar wind phd academia",
+      "a": "His research focuses on AI for sustainable energy. His next direction is using diffusion models to generate thousands of joint solar and wind scenarios, including Europe's dark, windless Dunkelflaute weeks. Read [the article](posts/diffusion-energy-scenarios.html), or how he [started researching one topic](posts/how-to-start-researching.html).",
+      "related": [
+        "publication",
+        "startup",
+        "forecasting"
+      ]
+    },
+    {
+      "id": "startup",
+      "q": "What is EnergyFlex AI?",
+      "keys": "startup energyflex energy flex business founder company entrepreneur savings small businesses batteries ev",
+      "a": "EnergyFlex AI is Arunkumar's startup idea: an energy savings business for small businesses and commercial buildings. It started as battery optimisation software, then shifted once he realised customers buy lower bills, not software. The plan grows in phases: analyse energy data, show it in a dashboard, integrate batteries and EV chargers, then automate. Read [where it honestly stands](posts/startup-energy-savings.html).",
+      "related": [
+        "research",
+        "current-role"
+      ]
+    },
+    {
+      "id": "cv",
+      "q": "Can I see his CV?",
+      "keys": "cv resume résumé curriculum vitae pdf download",
+      "a": "Yes: read the [web CV](cv.html) or download the [PDF](assets/Arunkumar_Aluru_CV.pdf). A [French version](fr/cv.html) is available too.",
+      "related": [
+        "experience",
+        "contact"
+      ]
+    },
+    {
+      "id": "contact",
+      "q": "How can I contact him?",
+      "keys": "contact email mail reach message talk call phone linkedin get in touch connect github code phone number",
+      "a": "Email aluruarunkumar19@gmail.com, use the [contact form](index.html#contact), call +33 7 66 97 76 33, or connect on [LinkedIn](https://www.linkedin.com/in/arunkumaraluru/). His code is on [GitHub](https://github.com/Arun949).",
+      "related": [
+        "availability",
+        "cv"
+      ]
+    },
+    {
+      "id": "blog",
+      "q": "Does he write a blog?",
+      "keys": "blog articles posts writing write read journey",
+      "a": "Yes, the [blog](blog.html) has two tracks: My journey (what he is building and learning) and My research (experiments, results, and papers).",
+      "related": [
+        "research",
+        "startup"
+      ]
+    },
+    {
+      "id": "salary",
+      "q": "What are his salary expectations?",
+      "keys": "salary pay compensation expectations rate money wage package",
+      "a": "That isn't something this site covers. It depends on the role, so it is best discussed with him directly: [send a message](index.html#contact) or email aluruarunkumar19@gmail.com.",
+      "related": [
+        "availability",
+        "contact"
+      ]
+    },
+    {
+      "id": "age",
+      "q": "How old is he?",
+      "keys": "age old years born",
+      "a": "He is 23.",
+      "related": [
+        "who",
+        "education"
+      ]
+    },
+    {
+      "id": "this-bot",
+      "q": "How does this bot work?",
+      "keys": "bot how does this work ai chatgpt llm real are you human hallucinate source this",
+      "a": "It is a small search engine that runs in your browser. It matches your question against notes taken only from this site and the CV, and shows the best answer with its links. There is no AI model, so it cannot make anything up. If it doesn't know, it says so.",
+      "related": [
+        "who",
+        "llm"
+      ]
+    },
+    {
+      "id": "hello",
+      "q": "Hello",
+      "keys": "hi hello hey hiya bonjour salut morning evening greetings",
+      "a": "Hi! Ask me anything about Arunkumar's work, studies, projects, research, or availability.",
+      "related": [
+        "who",
+        "projects",
+        "availability"
+      ]
+    },
+    {
+      "id": "thanks",
+      "q": "Thanks",
+      "keys": "thanks thank thx merci great cool nice awesome perfect ok okay bye goodbye",
+      "a": "You're welcome. If you'd like to talk to Arunkumar himself, [send him a message](index.html#contact).",
+      "related": [
+        "contact",
+        "cv"
+      ]
+    }
+  ]
+}
