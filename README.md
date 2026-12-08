@@ -14,6 +14,7 @@ Plain HTML, CSS, and JavaScript served by GitHub Pages. There is no build step a
 index.html                 Portfolio: hero, profile, blog, journey, toolkit, work (with filters), research, contact
 cv.html                    Web CV; PDF in assets/ is generated from it
 projects/                  Case-study pages, built from projects/src/*.json
+research.html, research/   Research profile (PhD interests, methodology, results, code) and detailed research pages, built from research/src/*.json
 fr/                        French versions of the homepage and CV, built from i18n/fr.json
 feed.xml                   RSS feed of the blog
 blog.html                  "Let's talk about" blog: My journey and My research tracks, rendered from articles.json
@@ -61,6 +62,7 @@ Some pages are generated from source files. After editing the source, run the ma
 | You changed | Run | It updates |
 |---|---|---|
 | `projects/src/*.json` (case studies) | `node scripts/build-projects.js` | `projects/*.html`, `projects.json` |
+| `research/src/*.json` (research pages; add your Google Scholar or ORCID link under `profiles` in `index.json`) | `node scripts/build-research.js` | `research.html`, `research/*.html`, `sitemap.xml` |
 | The article template in `write-core.js` | `node scripts/build-posts.js` | `posts/*.html`, `articles.json`, `feed.xml` |
 | `index.html`, `cv.html`, or `i18n/fr.json` | `node scripts/build-fr.js` | `fr/index.html`, `fr/cv.html` (lists any text missing a translation) |
 | `cv.html` | `scripts/build-cv-pdf.sh` | `assets/Arunkumar_Aluru_CV.pdf` and the French PDF |

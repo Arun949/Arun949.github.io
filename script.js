@@ -411,6 +411,7 @@ if (navEnd) {
     { title: tr('Selected work', 'Projets'), text: 'projects portfolio', url: `${home}#work` },
     { title: tr('Contact', 'Contact'), text: 'email message hire collaborate', url: `${home}#contact` },
     { title: 'CV', text: 'resume curriculum vitae skills experience', url: isFrench ? 'fr/cv.html' : 'cv.html' },
+    { title: tr('Research profile', 'Profil de recherche'), text: 'research phd interests methodology results publication ieee scholar papers recherche doctorat', url: 'research.html' },
     { title: tr('Blog', 'Blog'), text: 'articles my journey my research', url: 'blog.html' }
   ].map(p => ({ ...p, kind: tr('Page', 'Page'), group: 'pages' }));
   const GROUPS = { actions: tr('Actions', 'Actions'), pages: tr('Jump to', 'Aller à'), work: tr('Case studies', 'Études de cas'), posts: tr('Articles', 'Articles') };
@@ -1090,3 +1091,12 @@ document.querySelectorAll('[data-arch]').forEach(arch => {
   const sticky = document.querySelector('.sticky-contact');
   if (sticky) new MutationObserver(() => launcher.classList.toggle('with-contact', !sticky.hidden)).observe(sticky, { attributes: true, attributeFilter: ['hidden'] });
 })();
+
+/* Research pages: copy BibTeX */
+document.querySelectorAll('[data-copy-bibtex]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const text = button.previousElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); button.textContent = tr('Copied', 'Copié'); track('click/bibtex', 'Copied BibTeX'); } catch { button.textContent = tr('Select the text above to copy', 'Sélectionnez le texte ci-dessus'); }
+    setTimeout(() => { button.textContent = tr('Copy BibTeX', 'Copier le BibTeX'); }, 2000);
+  });
+});

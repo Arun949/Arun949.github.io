@@ -1,0 +1,59 @@
+{
+  "slug": "renewable-energy-forecasting",
+  "order": 1,
+  "kind": "Publication",
+  "title": "Forecasting solar and wind energy with *explainable deep learning.*",
+  "navTitle": "IEEE publication",
+  "summary": "Detailed page for my IEEE ICICNIS 2024 paper: research question, data, feature selection, six models, LSTM forecasting, LIME explanations, results, limitations, and citation.",
+  "dek": "My first peer-reviewed paper, from question to result: how we forecast solar and wind generation from ten years of German grid data, which models worked, and how we made the forecasts explainable.",
+  "spec": [
+    [
+      "Type",
+      "Conference paper, peer reviewed"
+    ],
+    [
+      "Venue",
+      "2024 IEEE ICICNIS (IoT Based Control Networks and Intelligent Systems)"
+    ],
+    [
+      "Year",
+      "2024"
+    ],
+    [
+      "Authorship",
+      "First author, with 4 co-authors"
+    ],
+    [
+      "DOI",
+      "[10.1109/ICICNIS64247.2024.10823172](https://doi.org/10.1109/ICICNIS64247.2024.10823172)"
+    ],
+    [
+      "Data",
+      "Open Power System Data, Germany, hourly"
+    ],
+    [
+      "Methods",
+      "Feature selection, 6 models, LSTM, LIME"
+    ],
+    [
+      "Origin",
+      "B.Tech thesis, Kalasalingam Academy"
+    ]
+  ],
+  "links": [
+    {
+      "label": "Read the paper on IEEE Xplore",
+      "url": "https://ieeexplore.ieee.org/document/10823172"
+    },
+    {
+      "label": "View the code",
+      "url": "https://github.com/Arun949/Renewable-Energy-prediction-using-Generative-AI"
+    },
+    {
+      "label": "Plain-language summary",
+      "url": "../posts/renewable-energy-paper.html"
+    }
+  ],
+  "bibtex": "@inproceedings{arunkumar2024renewable,\n  title     = {Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI},\n  author    = {Arunkumar, A. and Pandiyarajan, P. and Akshaya, S. B. L. and Archana, A. and Archana, A.},\n  booktitle = {2024 International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS)},\n  year      = {2024},\n  publisher = {IEEE},\n  doi       = {10.1109/ICICNIS64247.2024.10823172}\n}",
+  "body": "Solar and wind power are central to decarbonising electricity, but their output follows the weather. Grid operators and planners need reliable forecasts of how much renewable energy to expect, and they need to understand why a model predicts what it does before they act on it. This paper addresses both needs.\n\n:: 2 | targets: solar and wind generation\n:: 6 | models compared, from linear baselines to an LSTM\n:: 10 years | of hourly German grid data\n:: LIME | explanations for individual forecasts\n\n## Research questions\n\n-> RQ1: Which input variables carry most of the signal for solar and for wind generation?\n-> RQ2: How do classical machine learning models compare with a deep learning model (LSTM) on each target?\n-> RQ3: Can the deep learning forecasts be explained instance by instance, so that a planner can see what drove them?\n\n## Data\n\nThe study uses time-series data from [Open Power System Data](https://open-power-system-data.org/), an open platform covering power systems across 37 European countries. We focused on Germany, one of Europe's leaders in renewable adoption, for its long and complete hourly record of installed capacity and actual generation.\n\n| Variable | Role |\n|---|---|\n| Installed solar and wind capacity (MW) | Input |\n| Normalised solar, wind, onshore and offshore profiles | Input |\n| Actual solar generation | Target |\n| Actual wind generation | Target |\n\nThe data was split into 80% for training and 20% for testing, and the full dataset was then used for validation.\n\n## Method\n\n=> Clean: handle missing values in a physically sensible way, so that night-time solar gaps are not filled like daytime ones\n=> Select: rank inputs with correlation analysis, ARIMA, Ridge and Lasso regression, and random-forest feature importance, then drop low-signal variables\n=> Compare: train Ridge and Lasso baselines, a decision tree, an SVM and a random forest on the same split\n=> Model: train an LSTM on the time series, with hyperparameters tuned by Keras Tuner\n=> Explain: apply LIME to individual LSTM forecasts to show which inputs pushed each prediction up or down\n\nFeature selection came first on purpose: improving the inputs often helps more than making the model larger, and it makes the final model easier to explain.\n\n## Results\n\n| Model | Type | Outcome |\n|---|---|---|\n| Ridge regression | Linear baseline | Regularised reference for both targets |\n| Lasso regression | Linear baseline | Sparse reference; also used to select features |\n| Decision tree | Classical ML | Prone to overfitting |\n| SVM | Classical ML | Best classical model for wind |\n| Random forest | Classical ML | Best classical model for solar |\n| LSTM | Deep learning | Best overall on solar, about 98.2% accuracy |\n\nThe most informative single input for solar was the normalised solar profile; for wind, the wind and onshore-wind profiles carried most of the signal. Using the trained models, the paper's forecast for 2025 was **72,530 MW** of solar and **45,280 MW** of wind.\n\n> The LSTM was the strongest model for solar, but the classical models stayed competitive and are far cheaper to run. A deep model has to earn its place against simple baselines.\n\n## Explainability\n\nLIME builds a simple local approximation around one forecast and shows which inputs drove it. That turns the LSTM from a black box into something a planner can question: for a given hour, was the forecast high because of installed capacity, because of the seasonal profile, or both?\n\n## Limitations and what I would do differently\n\n- [ ] **Metrics:** the accuracy figure is a percentage-style score. Today I would also report RMSE and MAE in megawatts and compare against a persistence forecast, so the gain over a naive baseline is explicit.\n- [ ] **Point forecasts only:** the models give one expected value. Planning needs ranges and worst cases, which led directly to my [diffusion-model research](../posts/diffusion-energy-scenarios.html).\n- [ ] **One country:** results are for Germany. Testing on other countries and regions would show how well the approach transfers.\n- [ ] **Weather inputs:** adding numerical weather forecasts (irradiance, wind speed) would likely help, especially for wind.\n\n## Authors\n\nA. Arunkumar (first author), P. Pandiyarajan, S. B. L. Akshaya, A. Archana and A. Archana. The work grew out of my B.Tech thesis; read [how the project started](../posts/how-to-start-researching.html)."
+}

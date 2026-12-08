@@ -1,0 +1,58 @@
+{
+  "slug": "trustworthy-rag",
+  "order": 2,
+  "kind": "Research case study",
+  "title": "Can a RAG assistant be *trusted* with legal questions?",
+  "navTitle": "RAG case study",
+  "summary": "Research write-up of the Business Law RAG AI Assistant: research questions, system design, evaluation protocol across four question types, results, cost, limitations, and next experiments.",
+  "dek": "A research write-up of our Business Law RAG assistant: what makes an answer trustworthy, how we designed the system to meet that bar, and how we tested it, including where the evaluation falls short.",
+  "spec": [
+    [
+      "Type",
+      "Applied research case study"
+    ],
+    [
+      "Context",
+      "GenAI Hackathon · Tech Tribe, 2026"
+    ],
+    [
+      "Team",
+      "4 contributors"
+    ],
+    [
+      "Corpus",
+      "1 business-law textbook, 469 pages"
+    ],
+    [
+      "Retrieval",
+      "Hybrid FAISS + BM25, Reciprocal Rank Fusion"
+    ],
+    [
+      "Generator",
+      "GPT-4o mini, temperature 0"
+    ],
+    [
+      "Verification",
+      "Claim-level LLM-as-judge"
+    ],
+    [
+      "Result",
+      "19 / 19 evaluation questions passed"
+    ]
+  ],
+  "links": [
+    {
+      "label": "View the repository",
+      "url": "https://github.com/Arun949/Business-Law-RAG-LLM-AI-Assistant"
+    },
+    {
+      "label": "Engineering case study",
+      "url": "../projects/business-law-rag.html"
+    },
+    {
+      "label": "Article: RAG you can trust",
+      "url": "../posts/building-rag-systems.html"
+    }
+  ],
+  "body": "In law, an answer that sounds right but cannot be traced to a source is worse than no answer. This project asked what it takes for a retrieval-augmented generation (RAG) assistant to be trustworthy on a narrow, high-stakes domain, and how to test that claim honestly.\n\n:: 469 | pages indexed into 466 searchable chunks\n:: 19/19 | evaluation questions handled correctly\n:: 4 | question types, including refusals and ambiguity\n:: $0.13 | total API cost across 681 model calls\n\n## Research questions\n\n-> RQ1: Does hybrid retrieval (dense plus keyword) surface the right passages for legal questions better than either method alone?\n-> RQ2: Can every claim in an answer be grounded in, and cited to, a specific page of the source?\n-> RQ3: Does the assistant refuse questions the source cannot answer, and ask for clarification when a question is ambiguous?\n\n## What \"trustworthy\" means here\n\nWe defined it as four observable behaviours, so it could be tested rather than asserted:\n\n- [ ] **Grounded:** every claim is supported by a retrieved excerpt\n- [ ] **Cited:** each answer names the page it came from\n- [ ] **Calibrated:** questions outside the document are refused, not guessed\n- [ ] **Clarifying:** ambiguous questions get a clarifying question or a broad, clearly scoped answer\n\n## System design\n\n=> Extract: PyMuPDF reads the PDF page by page and flags low-text pages\n=> Chunk and embed: 800-character, sentence-boundary chunks with overlap, embedded with text-embedding-3-small into a FAISS index\n=> Reformulate: follow-up questions are rewritten into standalone queries using the chat history\n=> Retrieve: FAISS and BM25 each return their top 20, fused with Reciprocal Rank Fusion into the best 5 excerpts\n=> Generate: GPT-4o mini answers only from labelled excerpts, with a versioned system prompt at temperature 0\n=> Verify: an LLM judge lists every claim and checks it against the excerpts before the answer is shown\n\nA second, multi-agent mode separates an internal researcher (textbook), an external fact-checker (web search through an MCP server) and a synthesizer that labels which parts came from the corpus and which from the web, with a person approving the final answer.\n\n## Evaluation protocol\n\nThe test set was built to cover failure modes, not just easy cases. Each question type has its own definition of a correct outcome:\n\n| Question type | Correct outcome | Questions |\n|---|---|---:|\n| Factual | Answered from the document, with citation | 11 |\n| Cross-reference | Combines several passages correctly | 3 |\n| Out of scope | Refuses instead of guessing | 3 |\n| Ambiguous | Clarifies or answers broadly and says so | 2 |\n\nEvery answered question was also checked for faithfulness by the claim-level judge. Settings were fixed for reproducibility: temperature 0, a versioned prompt, and the same index for every run.\n\n## Results\n\n| Question type | Passed | Faithful |\n|---|---:|---|\n| Factual | 11 / 11 | Yes |\n| Cross-reference | 3 / 3 | Yes |\n| Out of scope | 3 / 3 | Correctly refused |\n| Ambiguous | 2 / 2 | Clarified or scoped |\n| **Total** | **19 / 19** | |\n\nThe whole evaluation, including development runs, cost $0.13 across 681 model calls, which makes it cheap enough to rerun after every change.\n\n## Threats to validity\n\nA perfect score on a small test set is a starting point, not a proof. These are the limits I would want a reviewer to know:\n\n- [ ] **Small test set:** 19 questions cannot capture the variety of real legal questions; confidence intervals at this size are wide.\n- [ ] **Behaviour, not correctness:** a pass means the assistant answered, refused or clarified appropriately. Answers were not scored against reference answers.\n- [ ] **LLM judging LLM:** the faithfulness judge comes from the same model family as the generator and may share its blind spots.\n- [ ] **One document:** results are for a single textbook. Image-only pages and diagrams are not searchable without OCR.\n- [ ] **No ablation yet:** RQ1 is supported by design reasoning, but dense-only and keyword-only retrieval were not measured separately.\n\n## Next experiments\n\n- Grow the test set to at least 100 questions with reference answers, and report exact-match and claim-level precision and recall.\n- Ablate retrieval (dense, BM25, hybrid) and report recall@5 for each, to answer RQ1 with numbers.\n- Use a judge from a different model family, and check a sample of its verdicts by hand.\n- Use the retrieval score as a confidence threshold so out-of-scope questions are refused before generation.\n\n> What I took from this project: trust is a property you have to define, measure and report with its limits, not a feeling you get from a fluent answer."
+}

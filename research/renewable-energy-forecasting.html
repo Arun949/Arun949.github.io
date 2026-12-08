@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed page for my IEEE ICICNIS 2024 paper: research question, data, feature selection, six models, LSTM forecasting, LIME explanations, results, limitations, and citation.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#e9e7df" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111b1a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://arunkumaraluru.dev/research/renewable-energy-forecasting.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Arunkumar Aluru">
+  <meta property="og:url" content="https://arunkumaraluru.dev/research/renewable-energy-forecasting.html">
+  <meta property="og:title" content="Forecasting solar and wind energy with explainable deep learning | Research | Arunkumar Aluru">
+  <meta property="og:description" content="Detailed page for my IEEE ICICNIS 2024 paper: research question, data, feature selection, six models, LSTM forecasting, LIME explanations, results, limitations, and citation.">
+  <meta property="og:image" content="https://arunkumaraluru.dev/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Forecasting solar and wind energy with explainable deep learning | Research | Arunkumar Aluru</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261178">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Forecasting solar and wind energy with explainable deep learning",
+    "description": "Detailed page for my IEEE ICICNIS 2024 paper: research question, data, feature selection, six models, LSTM forecasting, LIME explanations, results, limitations, and citation.",
+    "url": "https://arunkumaraluru.dev/research/renewable-energy-forecasting.html",
+    "author": {
+      "@type": "Person",
+      "name": "Arunkumar Aluru",
+      "url": "https://arunkumaraluru.dev/"
+    },
+    "sameAs": "https://doi.org/10.1109/ICICNIS64247.2024.10823172",
+    "datePublished": "2024"
+  }
+  </script>
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><div class="nav-start"><a class="back-link" href="../research.html" data-back aria-label="Go back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="wordmark" href="../index.html">Arunkumar<span>.</span></a></div><div class="nav-end"><a class="nav-back" href="../research.html">Research</a><button class="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button></div></nav></header>
+  <main id="main-content">
+    <article class="post project-page research-doc container">
+      <header class="post-header"><p class="eyebrow"><a href="../research.html">Research</a> / Publication</p><h1>Forecasting solar and wind energy with <em>explainable deep learning.</em></h1><p class="post-dek">My first peer-reviewed paper, from question to result: how we forecast solar and wind generation from ten years of German grid data, which models worked, and how we made the forecasts explainable.</p><p class="post-actions "><a class="button button-solid" href="https://ieeexplore.ieee.org/document/10823172" target="_blank" rel="noopener noreferrer">Read the paper on IEEE Xplore ↗</a><a class="button button-outline" href="https://github.com/Arun949/Renewable-Energy-prediction-using-Generative-AI" target="_blank" rel="noopener noreferrer">View the code ↗</a><a class="button button-outline" href="../posts/renewable-energy-paper.html">Plain-language summary</a></p></header>
+      <section class="spec-sheet" aria-label="Publication details">
+        <dl class="spec-grid"><div><dt>Type</dt><dd>Conference paper, peer reviewed</dd></div><div><dt>Venue</dt><dd>2024 IEEE ICICNIS (IoT Based Control Networks and Intelligent Systems)</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Authorship</dt><dd>First author, with 4 co-authors</dd></div><div><dt>DOI</dt><dd><a href="https://doi.org/10.1109/ICICNIS64247.2024.10823172" target="_blank" rel="noopener noreferrer">10.1109/ICICNIS64247.2024.10823172</a></dd></div><div><dt>Data</dt><dd>Open Power System Data, Germany, hourly</dd></div><div><dt>Methods</dt><dd>Feature selection, 6 models, LSTM, LIME</dd></div><div><dt>Origin</dt><dd>B.Tech thesis, Kalasalingam Academy</dd></div></dl>
+      </section>
+      <div class="post-body">
+        <p class="post-lead">Solar and wind power are central to decarbonising electricity, but their output follows the weather. Grid operators and planners need reliable forecasts of how much renewable energy to expect, and they need to understand why a model predicts what it does before they act on it. This paper addresses both needs.</p>
+        <dl class="metric-grid"><div><dt>2</dt><dd>targets: solar and wind generation</dd></div><div><dt>6</dt><dd>models compared, from linear baselines to an LSTM</dd></div><div><dt>10 years</dt><dd>of hourly German grid data</dd></div><div><dt>LIME</dt><dd>explanations for individual forecasts</dd></div></dl>
+        <h2>Research questions</h2>
+        <ol class="post-ladder"><li><span>RQ1</span>Which input variables carry most of the signal for solar and for wind generation?</li><li><span>RQ2</span>How do classical machine learning models compare with a deep learning model (LSTM) on each target?</li><li><span>RQ3</span>Can the deep learning forecasts be explained instance by instance, so that a planner can see what drove them?</li></ol>
+        <h2>Data</h2>
+        <p>The study uses time-series data from <a href="https://open-power-system-data.org/" target="_blank" rel="noopener noreferrer">Open Power System Data</a>, an open platform covering power systems across 37 European countries. We focused on Germany, one of Europe&#39;s leaders in renewable adoption, for its long and complete hourly record of installed capacity and actual generation.</p>
+        <div class="post-table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Installed solar and wind capacity (MW)</td><td>Input</td></tr><tr><td>Normalised solar, wind, onshore and offshore profiles</td><td>Input</td></tr><tr><td>Actual solar generation</td><td>Target</td></tr><tr><td>Actual wind generation</td><td>Target</td></tr></tbody></table></div>
+        <p>The data was split into 80% for training and 20% for testing, and the full dataset was then used for validation.</p>
+        <h2>Method</h2>
+        <ol class="pipeline"><li><span class="pipeline-step">01</span><strong>Clean</strong><span>handle missing values in a physically sensible way, so that night-time solar gaps are not filled like daytime ones</span></li><li><span class="pipeline-step">02</span><strong>Select</strong><span>rank inputs with correlation analysis, ARIMA, Ridge and Lasso regression, and random-forest feature importance, then drop low-signal variables</span></li><li><span class="pipeline-step">03</span><strong>Compare</strong><span>train Ridge and Lasso baselines, a decision tree, an SVM and a random forest on the same split</span></li><li><span class="pipeline-step">04</span><strong>Model</strong><span>train an LSTM on the time series, with hyperparameters tuned by Keras Tuner</span></li><li><span class="pipeline-step">05</span><strong>Explain</strong><span>apply LIME to individual LSTM forecasts to show which inputs pushed each prediction up or down</span></li></ol>
+        <p>Feature selection came first on purpose: improving the inputs often helps more than making the model larger, and it makes the final model easier to explain.</p>
+        <h2>Results</h2>
+        <div class="post-table"><table><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">Outcome</th></tr></thead><tbody><tr><td>Ridge regression</td><td>Linear baseline</td><td>Regularised reference for both targets</td></tr><tr><td>Lasso regression</td><td>Linear baseline</td><td>Sparse reference; also used to select features</td></tr><tr><td>Decision tree</td><td>Classical ML</td><td>Prone to overfitting</td></tr><tr><td>SVM</td><td>Classical ML</td><td>Best classical model for wind</td></tr><tr><td>Random forest</td><td>Classical ML</td><td>Best classical model for solar</td></tr><tr><td>LSTM</td><td>Deep learning</td><td>Best overall on solar, about 98.2% accuracy</td></tr></tbody></table></div>
+        <p>The most informative single input for solar was the normalised solar profile; for wind, the wind and onshore-wind profiles carried most of the signal. Using the trained models, the paper&#39;s forecast for 2025 was <strong>72,530 MW</strong> of solar and <strong>45,280 MW</strong> of wind.</p>
+        <p class="post-callout">The LSTM was the strongest model for solar, but the classical models stayed competitive and are far cheaper to run. A deep model has to earn its place against simple baselines.</p>
+        <h2>Explainability</h2>
+        <p>LIME builds a simple local approximation around one forecast and shows which inputs drove it. That turns the LSTM from a black box into something a planner can question: for a given hour, was the forecast high because of installed capacity, because of the seasonal profile, or both?</p>
+        <h2>Limitations and what I would do differently</h2>
+        <ul class="post-checklist"><li><strong>Metrics:</strong> the accuracy figure is a percentage-style score. Today I would also report RMSE and MAE in megawatts and compare against a persistence forecast, so the gain over a naive baseline is explicit.</li><li><strong>Point forecasts only:</strong> the models give one expected value. Planning needs ranges and worst cases, which led directly to my <a href="../posts/diffusion-energy-scenarios.html">diffusion-model research</a>.</li><li><strong>One country:</strong> results are for Germany. Testing on other countries and regions would show how well the approach transfers.</li><li><strong>Weather inputs:</strong> adding numerical weather forecasts (irradiance, wind speed) would likely help, especially for wind.</li></ul>
+        <h2>Authors</h2>
+        <p>A. Arunkumar (first author), P. Pandiyarajan, S. B. L. Akshaya, A. Archana and A. Archana. The work grew out of my B.Tech thesis; read <a href="../posts/how-to-start-researching.html">how the project started</a>.</p>
+        <h2 id="cite">Cite this paper</h2>
+        <div class="bibtex"><pre><code>@inproceedings{arunkumar2024renewable,
+  title     = {Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI},
+  author    = {Arunkumar, A. and Pandiyarajan, P. and Akshaya, S. B. L. and Archana, A. and Archana, A.},
+  booktitle = {2024 International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS)},
+  year      = {2024},
+  publisher = {IEEE},
+  doi       = {10.1109/ICICNIS64247.2024.10823172}
+}</code></pre><button class="button button-outline" type="button" data-copy-bibtex>Copy BibTeX</button></div>
+        <p class="post-actions post-actions-end"><a class="button button-solid" href="https://ieeexplore.ieee.org/document/10823172" target="_blank" rel="noopener noreferrer">Read the paper on IEEE Xplore ↗</a><a class="button button-outline" href="https://github.com/Arun949/Renewable-Energy-prediction-using-Generative-AI" target="_blank" rel="noopener noreferrer">View the code ↗</a><a class="button button-outline" href="../posts/renewable-energy-paper.html">Plain-language summary</a></p>
+        <nav class="project-next" aria-label="More research">
+          <p class="latest-label">More research</p>
+          <a href="trustworthy-rag.html"><span>Can a RAG assistant be trusted with legal questions?</span><small>Research case study</small></a>
+          <a href="../research.html"><span>Research profile: interests, methods and results</span><small>Research</small></a>
+        </nav>
+      </div>
+    </article>
+  </main>
+  <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="../research.html">Research</a><a href="../blog.html">Blog</a><a href="../index.html">Portfolio</a></span></footer>
+  <script src="../script.js?v=20261178"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Research write-up of the Business Law RAG AI Assistant: research questions, system design, evaluation protocol across four question types, results, cost, limitations, and next experiments.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#e9e7df" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111b1a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://arunkumaraluru.dev/research/trustworthy-rag.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Arunkumar Aluru">
+  <meta property="og:url" content="https://arunkumaraluru.dev/research/trustworthy-rag.html">
+  <meta property="og:title" content="Can a RAG assistant be trusted with legal questions? | Research | Arunkumar Aluru">
+  <meta property="og:description" content="Research write-up of the Business Law RAG AI Assistant: research questions, system design, evaluation protocol across four question types, results, cost, limitations, and next experiments.">
+  <meta property="og:image" content="https://arunkumaraluru.dev/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Can a RAG assistant be trusted with legal questions? | Research | Arunkumar Aluru</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261178">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Can a RAG assistant be trusted with legal questions?",
+    "description": "Research write-up of the Business Law RAG AI Assistant: research questions, system design, evaluation protocol across four question types, results, cost, limitations, and next experiments.",
+    "url": "https://arunkumaraluru.dev/research/trustworthy-rag.html",
+    "author": {
+      "@type": "Person",
+      "name": "Arunkumar Aluru",
+      "url": "https://arunkumaraluru.dev/"
+    }
+  }
+  </script>
+</head>
+<body class="research-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header"><nav class="nav container" aria-label="Primary navigation"><div class="nav-start"><a class="back-link" href="../research.html" data-back aria-label="Go back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="wordmark" href="../index.html">Arunkumar<span>.</span></a></div><div class="nav-end"><a class="nav-back" href="../research.html">Research</a><button class="theme-toggle" type="button" aria-label="Switch colour theme"><span class="theme-label">Dark</span></button></div></nav></header>
+  <main id="main-content">
+    <article class="post project-page research-doc container">
+      <header class="post-header"><p class="eyebrow"><a href="../research.html">Research</a> / Research case study</p><h1>Can a RAG assistant be <em>trusted</em> with legal questions?</h1><p class="post-dek">A research write-up of our Business Law RAG assistant: what makes an answer trustworthy, how we designed the system to meet that bar, and how we tested it, including where the evaluation falls short.</p><p class="post-actions "><a class="button button-solid" href="https://github.com/Arun949/Business-Law-RAG-LLM-AI-Assistant" target="_blank" rel="noopener noreferrer">View the repository ↗</a><a class="button button-outline" href="../projects/business-law-rag.html">Engineering case study</a><a class="button button-outline" href="../posts/building-rag-systems.html">Article: RAG you can trust</a></p></header>
+      <section class="spec-sheet" aria-label="Research case study details">
+        <dl class="spec-grid"><div><dt>Type</dt><dd>Applied research case study</dd></div><div><dt>Context</dt><dd>GenAI Hackathon · Tech Tribe, 2026</dd></div><div><dt>Team</dt><dd>4 contributors</dd></div><div><dt>Corpus</dt><dd>1 business-law textbook, 469 pages</dd></div><div><dt>Retrieval</dt><dd>Hybrid FAISS + BM25, Reciprocal Rank Fusion</dd></div><div><dt>Generator</dt><dd>GPT-4o mini, temperature 0</dd></div><div><dt>Verification</dt><dd>Claim-level LLM-as-judge</dd></div><div><dt>Result</dt><dd>19 / 19 evaluation questions passed</dd></div></dl>
+      </section>
+      <div class="post-body">
+        <p class="post-lead">In law, an answer that sounds right but cannot be traced to a source is worse than no answer. This project asked what it takes for a retrieval-augmented generation (RAG) assistant to be trustworthy on a narrow, high-stakes domain, and how to test that claim honestly.</p>
+        <dl class="metric-grid"><div><dt>469</dt><dd>pages indexed into 466 searchable chunks</dd></div><div><dt>19/19</dt><dd>evaluation questions handled correctly</dd></div><div><dt>4</dt><dd>question types, including refusals and ambiguity</dd></div><div><dt>$0.13</dt><dd>total API cost across 681 model calls</dd></div></dl>
+        <h2>Research questions</h2>
+        <ol class="post-ladder"><li><span>RQ1</span>Does hybrid retrieval (dense plus keyword) surface the right passages for legal questions better than either method alone?</li><li><span>RQ2</span>Can every claim in an answer be grounded in, and cited to, a specific page of the source?</li><li><span>RQ3</span>Does the assistant refuse questions the source cannot answer, and ask for clarification when a question is ambiguous?</li></ol>
+        <h2>What &quot;trustworthy&quot; means here</h2>
+        <p>We defined it as four observable behaviours, so it could be tested rather than asserted:</p>
+        <ul class="post-checklist"><li><strong>Grounded:</strong> every claim is supported by a retrieved excerpt</li><li><strong>Cited:</strong> each answer names the page it came from</li><li><strong>Calibrated:</strong> questions outside the document are refused, not guessed</li><li><strong>Clarifying:</strong> ambiguous questions get a clarifying question or a broad, clearly scoped answer</li></ul>
+        <h2>System design</h2>
+        <ol class="pipeline"><li><span class="pipeline-step">01</span><strong>Extract</strong><span>PyMuPDF reads the PDF page by page and flags low-text pages</span></li><li><span class="pipeline-step">02</span><strong>Chunk and embed</strong><span>800-character, sentence-boundary chunks with overlap, embedded with text-embedding-3-small into a FAISS index</span></li><li><span class="pipeline-step">03</span><strong>Reformulate</strong><span>follow-up questions are rewritten into standalone queries using the chat history</span></li><li><span class="pipeline-step">04</span><strong>Retrieve</strong><span>FAISS and BM25 each return their top 20, fused with Reciprocal Rank Fusion into the best 5 excerpts</span></li><li><span class="pipeline-step">05</span><strong>Generate</strong><span>GPT-4o mini answers only from labelled excerpts, with a versioned system prompt at temperature 0</span></li><li><span class="pipeline-step">06</span><strong>Verify</strong><span>an LLM judge lists every claim and checks it against the excerpts before the answer is shown</span></li></ol>
+        <p>A second, multi-agent mode separates an internal researcher (textbook), an external fact-checker (web search through an MCP server) and a synthesizer that labels which parts came from the corpus and which from the web, with a person approving the final answer.</p>
+        <h2>Evaluation protocol</h2>
+        <p>The test set was built to cover failure modes, not just easy cases. Each question type has its own definition of a correct outcome:</p>
+        <div class="post-table"><table><thead><tr><th scope="col">Question type</th><th scope="col">Correct outcome</th><th scope="col" class="num">Questions</th></tr></thead><tbody><tr><td>Factual</td><td>Answered from the document, with citation</td><td class="num">11</td></tr><tr><td>Cross-reference</td><td>Combines several passages correctly</td><td class="num">3</td></tr><tr><td>Out of scope</td><td>Refuses instead of guessing</td><td class="num">3</td></tr><tr><td>Ambiguous</td><td>Clarifies or answers broadly and says so</td><td class="num">2</td></tr></tbody></table></div>
+        <p>Every answered question was also checked for faithfulness by the claim-level judge. Settings were fixed for reproducibility: temperature 0, a versioned prompt, and the same index for every run.</p>
+        <h2>Results</h2>
+        <div class="post-table"><table><thead><tr><th scope="col">Question type</th><th scope="col" class="num">Passed</th><th scope="col">Faithful</th></tr></thead><tbody><tr><td>Factual</td><td class="num">11 / 11</td><td>Yes</td></tr><tr><td>Cross-reference</td><td class="num">3 / 3</td><td>Yes</td></tr><tr><td>Out of scope</td><td class="num">3 / 3</td><td>Correctly refused</td></tr><tr><td>Ambiguous</td><td class="num">2 / 2</td><td>Clarified or scoped</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>19 / 19</strong></td><td></td></tr></tbody></table></div>
+        <p>The whole evaluation, including development runs, cost $0.13 across 681 model calls, which makes it cheap enough to rerun after every change.</p>
+        <h2>Threats to validity</h2>
+        <p>A perfect score on a small test set is a starting point, not a proof. These are the limits I would want a reviewer to know:</p>
+        <ul class="post-checklist"><li><strong>Small test set:</strong> 19 questions cannot capture the variety of real legal questions; confidence intervals at this size are wide.</li><li><strong>Behaviour, not correctness:</strong> a pass means the assistant answered, refused or clarified appropriately. Answers were not scored against reference answers.</li><li><strong>LLM judging LLM:</strong> the faithfulness judge comes from the same model family as the generator and may share its blind spots.</li><li><strong>One document:</strong> results are for a single textbook. Image-only pages and diagrams are not searchable without OCR.</li><li><strong>No ablation yet:</strong> RQ1 is supported by design reasoning, but dense-only and keyword-only retrieval were not measured separately.</li></ul>
+        <h2>Next experiments</h2>
+        <ul><li>Grow the test set to at least 100 questions with reference answers, and report exact-match and claim-level precision and recall.</li><li>Ablate retrieval (dense, BM25, hybrid) and report recall@5 for each, to answer RQ1 with numbers.</li><li>Use a judge from a different model family, and check a sample of its verdicts by hand.</li><li>Use the retrieval score as a confidence threshold so out-of-scope questions are refused before generation.</li></ul>
+        <p class="post-callout">What I took from this project: trust is a property you have to define, measure and report with its limits, not a feeling you get from a fluent answer.</p>
+        <p class="post-actions post-actions-end"><a class="button button-solid" href="https://github.com/Arun949/Business-Law-RAG-LLM-AI-Assistant" target="_blank" rel="noopener noreferrer">View the repository ↗</a><a class="button button-outline" href="../projects/business-law-rag.html">Engineering case study</a><a class="button button-outline" href="../posts/building-rag-systems.html">Article: RAG you can trust</a></p>
+        <nav class="project-next" aria-label="More research">
+          <p class="latest-label">More research</p>
+          <a href="renewable-energy-forecasting.html"><span>Forecasting solar and wind energy with explainable deep learning</span><small>Publication</small></a>
+          <a href="../research.html"><span>Research profile: interests, methods and results</span><small>Research</small></a>
+        </nav>
+      </div>
+    </article>
+  </main>
+  <footer class="footer container"><span>© <span data-year>2026</span> Arunkumar Aluru</span><span class="footer-links"><a href="../research.html">Research</a><a href="../blog.html">Blog</a><a href="../index.html">Portfolio</a></span></footer>
+  <script src="../script.js?v=20261178"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 const SITE = 'https://arunkumaraluru.dev';
 /* Bump this (and editor-version.json) whenever the editor or the article template changes. */
-const EDITOR_VERSION = '20261177';
+const EDITOR_VERSION = '20261178';
 const TRACKS = { journey: 'My journey', research: 'My research' };
 
 /* ------------------------------------------------------------------ */
@@ -103,6 +103,21 @@ function markdownToHtml(source) {
       continue;
     }
     if (!trimmed) { flush(); continue; }
+
+    // Pipe tables: | a | b | with a |---| separator row under the header.
+    if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|?\s*:?-{3,}/.test(lines[i + 1].trim())) {
+      flush();
+      const cells = row => row.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(trimmed);
+      const align = cells(lines[i + 1]).map(c => (/^-+:$/.test(c) ? 'right' : ''));
+      i += 2;
+      const body = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) { body.push(cells(lines[i])); i++; }
+      i--;
+      const td = (tag, c, j) => `<${tag}${tag === 'th' ? ' scope="col"' : ''}${align[j] ? ` class="num"` : ''}>${inline(c)}</${tag}>`;
+      html.push(`<div class="post-table"><table><thead><tr>${head.map((c, j) => td('th', c, j)).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, j) => td('td', c, j)).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
 
     const heading = trimmed.match(/^(#{1,3})\s+(.*)$/);
     if (heading) {

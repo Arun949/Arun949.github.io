@@ -125,7 +125,7 @@
       "id": "llm",
       "q": "Has he built RAG or LLM systems?",
       "keys": "rag llm gpt openai retrieval generative genai chatbot agents agent langchain faiss bm25 embeddings mcp hallucination hackathon tech tribe",
-      "a": "Yes. His Business Law RAG AI Assistant answers questions from a 469-page textbook with hybrid FAISS and BM25 retrieval, cites the page for every claim, checks each answer with an LLM judge, and passed 19 of 19 evaluation questions. It also has a multi-agent mode with a web fact-checker over MCP. Read the [case study](projects/business-law-rag.html) or his article on [building RAG systems you can trust](posts/building-rag-systems.html).",
+      "a": "Yes. His Business Law RAG AI Assistant answers questions from a 469-page textbook with hybrid FAISS and BM25 retrieval, cites the page for every claim, checks each answer with an LLM judge, and passed 19 of 19 evaluation questions. It also has a multi-agent mode with a web fact-checker over MCP. Read the [case study](projects/business-law-rag.html) or his article on [building RAG systems you can trust](posts/building-rag-systems.html). There is also a [research write-up](research/trustworthy-rag.html) with the evaluation protocol and its limits.",
       "related": [
         "projects",
         "skills",
@@ -133,7 +133,7 @@
       ],
       "q_fr": "A-t-il construit des systèmes RAG ou LLM ?",
       "keys_fr": "generative agents assistant chatbot recherche augmentee",
-      "a_fr": "Oui. Son assistant RAG en droit des affaires répond à partir d’un manuel de 469 pages grâce à une recherche hybride FAISS et BM25, cite la page de chaque affirmation, vérifie chaque réponse avec un juge LLM et a réussi 19 questions d’évaluation sur 19. Il dispose aussi d’un mode multi-agents avec un vérificateur web via MCP. Lire l’[étude de cas](projects/business-law-rag.html) ou son article sur [des systèmes RAG fiables](posts/building-rag-systems.html) (en anglais)."
+      "a_fr": "Oui. Son assistant RAG en droit des affaires répond à partir d’un manuel de 469 pages grâce à une recherche hybride FAISS et BM25, cite la page de chaque affirmation, vérifie chaque réponse avec un juge LLM et a réussi 19 questions d’évaluation sur 19. Il dispose aussi d’un mode multi-agents avec un vérificateur web via MCP. Lire l’[étude de cas](projects/business-law-rag.html) ou son article sur [des systèmes RAG fiables](posts/building-rag-systems.html) (en anglais). Une [étude de recherche](research/trustworthy-rag.html) détaille aussi le protocole d’évaluation et ses limites."
     },
     {
       "id": "recsys",
@@ -209,7 +209,7 @@
       "id": "publication",
       "q": "What did he publish?",
       "keys": "publication paper published ieee icicnis research paper conference thesis article journal author",
-      "a": "\"Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI\", published at the 2024 IEEE International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS). It compares six models on ten years of hourly German grid data, with an LSTM leading on solar, and uses LIME to explain predictions. Read the [summary](posts/renewable-energy-paper.html) or the [paper on IEEE Xplore](https://ieeexplore.ieee.org/document/10823172).",
+      "a": "\"Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI\", published at the 2024 IEEE International Conference on IoT Based Control Networks and Intelligent Systems (ICICNIS). It compares six models on ten years of hourly German grid data, with an LSTM leading on solar, and uses LIME to explain predictions. He is the first author. See the [detailed paper page](research/renewable-energy-forecasting.html), the [plain-language summary](posts/renewable-energy-paper.html), or the [paper on IEEE Xplore](https://ieeexplore.ieee.org/document/10823172).",
       "related": [
         "research",
         "forecasting",
@@ -217,21 +217,35 @@
       ],
       "q_fr": "Qu’a-t-il publié ?",
       "keys_fr": "publication article publie conference these memoire auteur",
-      "a_fr": "« Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI », publié à la conférence IEEE ICICNIS 2024 (International Conference on IoT Based Control Networks and Intelligent Systems). L’article compare six modèles sur dix ans de données horaires du réseau allemand, avec un LSTM en tête pour le solaire, et utilise LIME pour expliquer les prédictions. Lire le [résumé](posts/renewable-energy-paper.html) ou l’[article sur IEEE Xplore](https://ieeexplore.ieee.org/document/10823172)."
+      "a_fr": "« Renewable Energy Consumption on Solar and Wind Energy Prediction Using Deep Learning and Generative AI », publié à la conférence IEEE ICICNIS 2024 (International Conference on IoT Based Control Networks and Intelligent Systems). L’article compare six modèles sur dix ans de données horaires du réseau allemand, avec un LSTM en tête pour le solaire, et utilise LIME pour expliquer les prédictions. Il en est le premier auteur. Voir la [page détaillée](research/renewable-energy-forecasting.html), le [résumé](posts/renewable-energy-paper.html) ou l’[article sur IEEE Xplore](https://ieeexplore.ieee.org/document/10823172)."
     },
     {
       "id": "research",
       "q": "What is he researching?",
       "keys": "research interests researching diffusion models generative scenarios dunkelflaute sustainable energy renewable solar wind phd academia",
-      "a": "His research focuses on AI for sustainable energy. His next direction is using diffusion models to generate thousands of joint solar and wind scenarios, including Europe's dark, windless Dunkelflaute weeks. Read [the article](posts/diffusion-energy-scenarios.html), or how he [started researching one topic](posts/how-to-start-researching.html).",
+      "a": "His research focuses on AI for sustainable energy. His next direction is using diffusion models to generate thousands of joint solar and wind scenarios, including Europe's dark, windless Dunkelflaute weeks. Read [the article](posts/diffusion-energy-scenarios.html), or how he [started researching one topic](posts/how-to-start-researching.html). His [research profile](research.html) collects his interests, methodology, results and code.",
       "related": [
+        "phd",
         "publication",
-        "startup",
-        "forecasting"
+        "startup"
       ],
       "q_fr": "Sur quoi porte sa recherche ?",
       "keys_fr": "recherche recherches interets diffusion scenarios energie durable renouvelable doctorat these",
-      "a_fr": "Sa recherche porte sur l’IA au service de l’énergie durable. Sa prochaine piste : utiliser des modèles de diffusion pour générer des milliers de scénarios solaires et éoliens conjoints, y compris les semaines sombres et sans vent que l’Europe appelle « Dunkelflaute ». Lire [l’article](posts/diffusion-energy-scenarios.html) ou [comment il a choisi un sujet de recherche](posts/how-to-start-researching.html) (en anglais)."
+      "a_fr": "Sa recherche porte sur l’IA au service de l’énergie durable. Sa prochaine piste : utiliser des modèles de diffusion pour générer des milliers de scénarios solaires et éoliens conjoints, y compris les semaines sombres et sans vent que l’Europe appelle « Dunkelflaute ». Lire [l’article](posts/diffusion-energy-scenarios.html) ou [comment il a choisi un sujet de recherche](posts/how-to-start-researching.html) (en anglais). Son [profil de recherche](research.html) réunit ses intérêts, sa méthodologie, ses résultats et son code."
+    },
+    {
+      "id": "phd",
+      "q": "Is he interested in a PhD?",
+      "keys": "phd doctorate doctoral research position interests academia academic thesis supervisor lab scholar google",
+      "a": "Yes. His PhD research interests are generative models for energy scenarios and extremes (such as Dunkelflaute weeks), explainable and uncertainty-aware forecasting, and trustworthy retrieval-augmented AI. He is open to PhD positions and research collaborations from 2027. See his [research profile](research.html).",
+      "related": [
+        "research",
+        "publication",
+        "contact"
+      ],
+      "q_fr": "Est-il intéressé par un doctorat ?",
+      "keys_fr": "doctorat these doctorale recherche poste laboratoire directeur",
+      "a_fr": "Oui. Ses intérêts de recherche pour un doctorat : modèles génératifs pour les scénarios énergétiques et les extrêmes (comme les semaines de Dunkelflaute), prévision explicable tenant compte de l’incertitude, et IA augmentée par la recherche digne de confiance. Il est ouvert aux postes de doctorat et aux collaborations de recherche à partir de 2027. Voir son [profil de recherche](research.html)."
     },
     {
       "id": "startup",
