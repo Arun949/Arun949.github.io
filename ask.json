@@ -248,6 +248,20 @@
       "a_fr": "Oui. Ses intérêts de recherche pour un doctorat : modèles génératifs pour les scénarios énergétiques et les extrêmes (comme les semaines de Dunkelflaute), prévision explicable tenant compte de l’incertitude, et IA augmentée par la recherche digne de confiance. Il est ouvert aux postes de doctorat et aux collaborations de recherche à partir de 2027. Voir son [profil de recherche](research.html)."
     },
     {
+      "id": "scholar",
+      "q": "Does he have a Google Scholar profile?",
+      "keys": "google scholar orcid citations citation profile researchgate h-index ieee xplore",
+      "a": "Not yet. His publication is listed on [IEEE Xplore](https://ieeexplore.ieee.org/document/10823172), and his [research profile](research.html) collects his paper, case studies, results and code, with a ready-to-copy BibTeX citation on the [paper page](research/renewable-energy-forecasting.html#cite).",
+      "related": [
+        "publication",
+        "phd",
+        "research"
+      ],
+      "q_fr": "A-t-il un profil Google Scholar ?",
+      "keys_fr": "google scholar orcid citations profil ieee xplore",
+      "a_fr": "Pas encore. Sa publication est référencée sur [IEEE Xplore](https://ieeexplore.ieee.org/document/10823172), et son [profil de recherche](research.html) réunit son article, ses études de cas, ses résultats et son code, avec une citation BibTeX prête à copier sur la [page de l’article](research/renewable-energy-forecasting.html#cite)."
+    },
+    {
       "id": "startup",
       "q": "What is EnergyFlex AI?",
       "keys": "startup energyflex energy flex business founder company entrepreneur savings small businesses batteries ev",

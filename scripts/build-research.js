@@ -32,7 +32,7 @@ function profileLinks(p) {
   return [
     pr.scholar && { label: 'Google Scholar', url: pr.scholar },
     pr.orcid && { label: 'ORCID', url: pr.orcid },
-    pr.ieee && { label: 'IEEE publication', url: pr.ieee },
+    pr.ieee && { label: 'IEEE Xplore publication', url: pr.ieee },
     pr.github && { label: 'GitHub repositories', url: pr.github }
   ].filter(Boolean);
 }
